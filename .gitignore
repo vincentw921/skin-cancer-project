@@ -1,0 +1,8 @@
+*.jpg
+runs/*/best_model.pth/
+runs/*/best_model.pth
+runs/*/training.log
+*.safetensors
+data/
+__pycache__/
+*.pyc
