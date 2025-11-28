@@ -35,21 +35,22 @@ def generate_classification_report(device, model, test_loader):
     return report
 
 class Engine:
-    def __init__(self, model, epochs, batch_size, grad_clip=None, ema_decay=0.999, image_size=512):
+    def __init__(self, model, epochs, batch_size, grad_clip=None, ema_decay=0.999, image_size=512, accumulate_steps=1):
         self.model = model
         self.epochs = epochs
         self.batch_size = batch_size
         self.grad_clip = grad_clip
         self.ema_decay = ema_decay
         self.image_size = image_size
-    
+        self.accumulate_steps = accumulate_steps
+
     def train(self, device, optimizer, scheduler, log_file="training.log"):
         best_model, final_report = self.train_model(
             device, self.model, optimizer, scheduler, log_file=log_file
         )
         return best_model, final_report
 
-    def train_model(self, device, model, optimizer: list, scheduler: list, log_file: str):
+    def train_model(self, device, model, optimizer, scheduler, log_file: str):
 
         logger = Logger({"file": True, "trackio": True, "stdout": True, "filename": log_file},
             {'device': device.type, 'model': type(model).__name__, 'epochs': self.epochs, 'grad_clip': self.grad_clip,
@@ -65,37 +66,38 @@ class Engine:
         ema_model = ema.ModelEMA(model, decay=self.ema_decay)
         best_model = model.state_dict()
         best_acc = 0.0
-
+    
         for epoch in range(self.epochs):
             model.train()
             running_loss = 0
             correct = 0
             total = 0
-            
-            for images, labels in train_loader:
+
+            optimizer.zero_grad(set_to_none=True)
+            for i, (images, labels) in enumerate(train_loader):
                 images = images.to(device, non_blocking=True).to(memory_format=torch.channels_last)
                 labels = labels.to(device, non_blocking=True)
-                for opt in optimizer:
-                    opt.zero_grad(set_to_none=True)
+                optimizer.zero_grad(set_to_none=True)
 
                 labels_for_loss = to_index_labels(labels)
                 with torch.amp.autocast(device_type='cuda', dtype=torch.float16): # change to bfloat16 if needed
                     logits = model(images)
-                    loss = criterion(logits, labels_for_loss)
+                    loss = criterion(logits, labels_for_loss) # soft labels instead of hard labels_for_loss
                     if not torch.isfinite(loss):
                         logger.write("Loss is {}, stopping training\n".format(loss))
                         return best_model, None
 
                 scaler.scale(loss).backward()
 
-                if self.grad_clip is not None:
-                    for opt in optimizer:
-                        scaler.unscale_(opt)
+                if (i + 1) % self.accumulate_steps == 0:
+                    if self.grad_clip is not None:
+                        scaler.unscale_(optimizer)
                         torch.nn.utils.clip_grad_norm_(model.parameters(), self.grad_clip)
-                for opt in optimizer:
-                    scaler.step(opt)
-                scaler.update()
-                ema_model.update(model)
+                    scaler.step(optimizer)
+                    scaler.update()
+                    optimizer.zero_grad(set_to_none=True)
+                    ema_model.update(model)
+                    scheduler.step()
 
                 running_loss += loss.item()
                 _, predicted = logits.max(1)
@@ -185,8 +187,6 @@ class Engine:
                 "test_support": support,
                 "test_auc": auc_score
             })
-            for sched in scheduler:
-                sched.step()  # Update learning rate
 
         model.load_state_dict(best_model)
         model.to(device)

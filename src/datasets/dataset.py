@@ -78,7 +78,6 @@ def get_datasets(batch_size=16, image_size=512):
     test_df["label"] = test_df["label"].map(label_mapping)
     
     train_transform = transforms.Compose([
-        # ScaleAndCrop(S=(384, 512), crop_size=384),
         transforms.RandomResizedCrop((image_size, image_size), scale=(0.8, 1.0), interpolation=transforms.InterpolationMode.BICUBIC),
         transforms.RandAugment(num_ops=2, magnitude=7),
         transforms.ColorJitter(brightness=0.2, contrast=0.2, saturation=0.2, hue=0.02),
@@ -86,8 +85,8 @@ def get_datasets(batch_size=16, image_size=512):
         transforms.RandomRotation(10),
         transforms.ToTensor(),
         transforms.RandomErasing(p=0.5, scale=(0.05, 0.10), ratio=(0.5, 2.0)),
-        transforms.Normalize(mean=[0.7635, 0.5461, 0.5705], 
-                            std=[0.0896, 0.1183, 0.1329])
+        # transforms.Normalize(mean=[0.7635, 0.5461, 0.5705],  # Comment out for diffusion training
+        #                     std=[0.0896, 0.1183, 0.1329])
     ])
 
     val_transform = transforms.Compose([

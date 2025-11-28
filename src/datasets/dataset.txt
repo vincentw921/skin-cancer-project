@@ -1,0 +1,7 @@
+Basic information about the dataset:
+
+Samples per class for dataset training:
+['MEL: 1113', 'NV: 6705', 'BCC: 514', 'AKIEC: 327', 'BKL: 1099', 'DF: 115', 'VASC: 142']
+Samples per class for dataset testing:
+['MEL: 171', 'NV: 909', 'BCC: 93', 'AKIEC: 43', 'BKL: 217', 'DF: 44', 'VASC: 35']
+

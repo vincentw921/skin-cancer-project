@@ -16,18 +16,8 @@ class ResNet50Classifier(nn.Module):
             nn.Linear(self.model.fc.in_features, num_classes)
         )
 
-    def forward(self, x: torch.Tensor, use_imagenet_stats: bool = True) -> torch.Tensor:
-        # x = self._normalize(x, use_imagenet_stats)
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
         return self.model(x)
-
-    def _normalize(self, x: torch.Tensor, use_imagenet_stats: bool = True) -> torch.Tensor:
-        if use_imagenet_stats:
-            mean = torch.tensor([0.485, 0.456, 0.406], device=x.device).view(1, 3, 1, 1)
-            std = torch.tensor([0.229, 0.224, 0.225], device=x.device).view(1, 3, 1, 1)
-        else:
-            mean = torch.tensor([0.7635, 0.5461, 0.5705], device=x.device).view(1, 3, 1, 1)
-            std = torch.tensor([0.0896, 0.1183, 0.1329], device=x.device).view(1, 3, 1, 1)
-        return (x - mean) / std
     
     def save_model(self, path: str):
         torch.save(self.state_dict(), path)

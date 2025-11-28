@@ -7,8 +7,6 @@ import torch.optim as optim
 
 from torchvision import models
 
-from utils.scheduler import build_cosine_scheduler
-
 class SoftAttentionBlock(nn.Module):
     """
     Soft-attention module as in Datta et al. (2021):
@@ -117,22 +115,12 @@ class ResNet50WithSelfAttention(nn.Module):
         self.fc = nn.Linear(2048, num_classes) # 7 classes for HAM10000
 
     def forward(self, x):
-        # x = self._normalize(x, use_imagenet_stats=True)
         feat = self.features(x)           # B×2048×7×7
         feat = self.att(feat)             # apply soft-attention
         pooled = self.pool(feat).view(feat.size(0), -1)
         logits = self.fc(pooled)
         return logits
-    
-    def _normalize(self, x: torch.Tensor, use_imagenet_stats: bool = True) -> torch.Tensor:
-        if use_imagenet_stats:
-            mean = torch.tensor([0.485, 0.456, 0.406], device=x.device).view(1, 3, 1, 1)
-            std = torch.tensor([0.229, 0.224, 0.225], device=x.device).view(1, 3, 1, 1)
-        else:
-            mean = torch.tensor([0.7635, 0.5461, 0.5705], device=x.device).view(1, 3, 1, 1)
-            std = torch.tensor([0.0896, 0.1183, 0.1329], device=x.device).view(1, 3, 1, 1)
-        return (x - mean) / std
-    
+
     def save_model(self, path: str):
         # Only save the trained attention module and classifier head
         torch.save({
