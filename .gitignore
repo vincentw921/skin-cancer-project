@@ -6,3 +6,5 @@ runs/*/training.log
 data/
 __pycache__/
 *.pyc
+*.pth
+*.png

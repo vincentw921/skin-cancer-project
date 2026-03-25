@@ -1,0 +1,42 @@
+500 epochs, class cond unet with LTD (pretrained)
+FID score for class MEL: 598.9451904296875
+FID score for class NV: 505.5324401855469
+FID score for class BCC: 448.603515625
+FID score for class AKIEC: 644.9404296875
+FID score for class BKL: 510.0995788574219
+FID score for class DF: 507.0043029785156
+FID score for class VASC: 539.462646484375
+Full FID score: 466.11126708984375
+
+1000 epochs, unet with LTD (from scratch)
+vincew@topox:/scr2/vincew/skin-cancer-project$ uv run src/evaluate_ltd_unet.py --num_samples 50
+FID score for class MEL: 602.7493896484375
+FID score for class NV: 577.1334228515625
+FID score for class BCC: 508.58087158203125
+FID score for class AKIEC: 702.3128051757812
+FID score for class BKL: 609.1021118164062
+FID score for class DF: 510.0293273925781
+FID score for class VASC: 570.8349609375
+Full FID score: 539.6674194335938
+
+500 epochs, unet with LTD (from scratch)
+vincew@topox:/scr2/vincew/skin-cancer-project$ uv run src/evaluate_ltd_unet.py --num_samples 50
+FID score for class MEL: 610.8933715820312
+FID score for class NV: 520.6353759765625
+FID score for class BCC: 488.6085510253906
+FID score for class AKIEC: 698.3810424804688
+FID score for class BKL: 588.0280151367188
+FID score for class DF: 506.2067565917969
+FID score for class VASC: 547.1148681640625
+Full FID score: 522.6215209960938
+
+1000 epochs, class_cond_unet 2 (pretrained)
+vincew@topox:/scr2/vincew/skin-cancer-project$ uv run src/evaluate_classcond_unet.py --num_samples 50
+FID score for class MEL: 295.3668518066406
+FID score for class NV: 347.46649169921875
+FID score for class BCC: 254.70269775390625
+FID score for class AKIEC: 257.7248229980469
+FID score for class BKL: 253.6455078125
+FID score for class DF: 248.01939392089844
+FID score for class VASC: 388.72357177734375
+Full FID score: 221.92369079589844

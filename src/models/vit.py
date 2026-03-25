@@ -1,63 +1,145 @@
-import datasets.dataset as dataset
-
+import os
 import torch
 import torch.nn as nn
-import torch.nn.functional as F
-import torch.optim as optim
-from torchvision import models
 
-import timm
+from transformers import AutoImageProcessor, ViTConfig, ViTModel
 
-class TorchVisionViTClassifier(nn.Module):
-    def __init__(self, num_classes: int = 7, dropout: float = 0.5):
-        super(TorchVisionViTClassifier, self).__init__()
-        self.vit = models.vit_l_16(weights=models.ViT_L_16_Weights.IMAGENET1K_V1)
 
-        # Freeze all parameters
-        for param in self.vit.parameters():
-            param.requires_grad = False
-        
-        # Unfreeze the final layer and the positional embeddings
-        for param in self.vit.heads[0].parameters():
-            param.requires_grad = True
-        # self.vit.encoder.pos_embedding.requires_grad = True
+class ViTBasePatch32_384Classifier(nn.Module):
+    """
+    Plug-and-play classifier around google/vit-base-patch32-384.
 
-        num_ftrs = self.vit.heads[0].in_features
-        self.vit.heads[0] = nn.Linear(num_ftrs, num_classes)
-        self.dropout = nn.Dropout(dropout)
+    Expects:
+        x: float tensor of shape (B, 3, H, W)
 
-    def forward(self, x):
-        x = self.vit(x)
-        x = self.dropout(x)
-        return x
+    Returns:
+        logits: (B, num_classes)
+    """
+
+    def __init__(
+        self,
+        num_classes: int,
+        image_size: int = 384,
+        pretrained: bool = True,
+        model_ckpt: str = "google/vit-base-patch32-384",
+        freeze_backbone: bool = True,
+        dropout: float = 0.0,
+    ):
+        super().__init__()
+
+        self.num_classes = num_classes
+        self.image_size = image_size
+        self.freeze_backbone = freeze_backbone
+        self.dropout = dropout
+        self.model_ckpt = model_ckpt
+        self.pretrained = pretrained
+
+        self.processor = AutoImageProcessor.from_pretrained(model_ckpt)
+
+        if pretrained:
+            config = ViTConfig.from_pretrained(model_ckpt)
+        else:
+            config = ViTConfig()
+
+        config.num_labels = num_classes
+        config.image_size = image_size
+        config.id2label = {i: f"class_{i}" for i in range(num_classes)}
+        config.label2id = {v: k for k, v in config.id2label.items()}
+
+        if pretrained:
+            backbone = ViTModel.from_pretrained(model_ckpt, config=config)
+        else:
+            backbone = ViTModel(config)
+
+        self.backbone = backbone
+
+        if freeze_backbone:
+            for p in self.backbone.parameters():
+                p.requires_grad = False
+
+        hidden = self.backbone.config.hidden_size
+        self.head = nn.Sequential(
+            nn.Dropout(dropout),
+            nn.Linear(hidden, num_classes),
+        )
+
+    @property
+    def device(self):
+        return next(self.parameters()).device
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        out = self.backbone(pixel_values=x)
+
+        # CLS token embedding
+        feats = out.last_hidden_state[:, 0]   # (B, hidden)
+
+        logits = self.head(feats)
+        return logits
 
     def save_model(self, path: str):
-        # Save final layer and positional embeddings, don't save the whole model
-        torch.save(
-            {
-                "head": self.vit.heads[0].state_dict()
-            },
-            path,
-        )
+        os.makedirs(path, exist_ok=True)
 
-    def load_model(self, path: str):
-        self.vit.heads[0].load_state_dict(torch.load(path)["head"])
-        
-    def get_optimizer_scheduler(self) -> tuple[optim.Optimizer, optim.lr_scheduler._LRScheduler]:
-        optimizer = optim.SGD(params=self.vit.parameters(), momentum=0.9, lr=0.001)
-        # batch_size = 16
-        # optimizer = optim.AdamW(params=self.vit.parameters(), lr=5e-4 * (batch_size / 512), betas=(0.9, 0.999), eps=1e-8)
+        self.backbone.save_pretrained(path)
+        self.processor.save_pretrained(path)
+        torch.save(self.head.state_dict(), os.path.join(path, "head.pt"))
 
-        lr_scheduler = optim.lr_scheduler.CosineAnnealingWarmRestarts(
-            optimizer, T_0=30, T_mult=2, eta_min=1e-6, last_epoch=-1
-        )
-
-        return optimizer, lr_scheduler
-    
-    def get_train_parameters(self) -> dict:
-        return {
-            "batch_size": 16,
-            "epochs": 200,
-            "ema_decay": 0.999,
-            "image_size": 224,
+        meta = {
+            "num_classes": self.num_classes,
+            "image_size": self.image_size,
+            "freeze_backbone": self.freeze_backbone,
+            "dropout": self.dropout,
+            "model_ckpt": self.model_ckpt,
+            "pretrained": self.pretrained,
         }
+        torch.save(meta, os.path.join(path, "meta.pt"))
+
+    @classmethod
+    def load_model(cls, path: str) -> "ViTBasePatch32_384Classifier":
+        meta = torch.load(os.path.join(path, "meta.pt"), map_location="cpu")
+
+        model = cls(
+            num_classes=meta["num_classes"],
+            image_size=meta["image_size"],
+            pretrained=False,
+            model_ckpt=meta["model_ckpt"],
+            freeze_backbone=meta["freeze_backbone"],
+            dropout=meta["dropout"],
+        )
+
+        model.processor = AutoImageProcessor.from_pretrained(path)
+        model.backbone = ViTModel.from_pretrained(path)
+
+        head_sd = torch.load(os.path.join(path, "head.pt"), map_location="cpu")
+        model.head.load_state_dict(head_sd)
+
+        return model
+    
+    def get_train_parameters(self):
+        training_params = {
+            "batch_size": 16,
+            "epochs": 250,
+            "ema_decay": 0.999,
+            "image_size": self.backbone.config.image_size,
+        }
+        return training_params
+
+    def get_optimizer_scheduler(self):
+        if self.freeze_backbone:
+            params = [
+                {"params": self.head.parameters(), "lr": 1e-2, "weight_decay": 1e-4},
+            ]
+        else:
+            params = [
+                {"params": self.backbone.parameters(), "lr": 1e-4, "weight_decay": 1e-4},
+                {"params": self.head.parameters(), "lr": 1e-3, "weight_decay": 1e-4},
+            ]
+
+        optimizer = torch.optim.SGD(params=params, momentum=0.9)
+        lr_scheduler = torch.optim.lr_scheduler.CosineAnnealingWarmRestarts(
+            optimizer,
+            T_0=30,
+            T_mult=2,
+            eta_min=1e-6,
+            last_epoch=-1,
+        )
+        return optimizer, lr_scheduler
