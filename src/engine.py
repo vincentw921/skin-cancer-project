@@ -64,7 +64,7 @@ class Engine:
 
         criterion = nn.CrossEntropyLoss()
 
-        ema_model = ema.ModelEMA(model, decay=self.ema_decay)
+        # ema_model = ema.ModelEMA(model, decay=self.ema_decay)
         best_model = model.state_dict()
         best_acc = 0.0
     
@@ -97,7 +97,7 @@ class Engine:
                     scaler.step(optimizer)
                     scaler.update()
                     optimizer.zero_grad(set_to_none=True)
-                    ema_model.update(model)
+                    # ema_model.update(model)
                     scheduler.step()
 
                 running_loss += loss.item()
@@ -109,7 +109,7 @@ class Engine:
             train_acc = 100. * correct / total
 
             # Valid results
-            ema_model.apply_shadow(model)
+            # ema_model.apply_shadow(model)
             model.eval()
             
             all_probs = []
@@ -167,7 +167,7 @@ class Engine:
                 best_acc = valid_acc
                 best_model = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
 
-            ema_model.restore(model)
+            # ema_model.restore(model)
 
             logger.write_dict({
                 "epoch": epoch + 1,

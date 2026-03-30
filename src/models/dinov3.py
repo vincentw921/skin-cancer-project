@@ -282,12 +282,12 @@ class DinoV3ViTB16Classifier(nn.Module):
             ]
         else:
             params = [
-                {"params": self.backbone.parameters(), "lr": 1e-3},
-                {"params": self.head.parameters(), "lr": 1e-2},
-                {"params": self.convs.parameters(), "lr": 1e-2},
-                {"params": self.batchnorms.parameters(), "lr": 1e-2},
+                {"params": self.backbone.parameters(), "lr": 1e-4},
+                {"params": self.head.parameters(), "lr": 1e-3},
+                {"params": self.convs.parameters(), "lr": 1e-3},
+                {"params": self.batchnorms.parameters(), "lr": 1e-3},
             ]
-        optimizer = torch.optim.Adam(params=params, momentum=0.9, lr=0.05)
+        optimizer = torch.optim.Adam(params=params, betas=(0.9, 0.999), weight_decay=0.05)
         lr_scheduler = torch.optim.lr_scheduler.CosineAnnealingWarmRestarts(
             optimizer, T_0=30, T_mult=2, eta_min=1e-5
         )
@@ -297,7 +297,6 @@ class DinoV3ViTB16Classifier(nn.Module):
         training_params = {
             "batch_size": 16,
             "epochs": 300,
-            "ema_decay": 0.999,
             "image_size": self.image_size,
         }
         return training_params

@@ -25,7 +25,7 @@ def main():
     # saved_file = "/scr2/vincew/skin-cancer-project/runs/2025-09-19_08-09-00_TorchVisionViTClassifier/best_model.pth"
     # model = dinov2.DinoV2ViTB16Classifier(num_classes=7, freeze_backbone=False, dropout=0.1, image_size=512)
     # saved_file = "/scr2/vincew/skin-cancer-project/runs/2025-09-22_02-57-03_DinoV2ViTB16Classifier/best_model.pth"
-    model = DinoV3ViTB16Classifier(model_ckpt="facebook/dinov3-vits16-pretrain-lvd1689m", num_classes=7, freeze_backbone=False, dropout=0.0, image_size=512)
+    model = DinoV3ViTB16Classifier(model_ckpt="facebook/dinov3-vits16-pretrain-lvd1689m", num_classes=7, freeze_backbone=False, dropout=0.5, image_size=512)
     # model = vit.ViTBasePatch32_384Classifier(
     #     num_classes=7,
     #     freeze_backbone=False,
@@ -43,7 +43,7 @@ def main():
     batch_size = training_params["batch_size"]
     accumulate_steps = training_params.get("accumulate_steps", 1)
     epochs = training_params["epochs"]
-    ema_decay = training_params["ema_decay"]
+    # ema_decay = training_params["ema_decay"]
     image_size = training_params["image_size"]
     
     # Evaluate model
@@ -56,7 +56,7 @@ def main():
     save_dir = run_dir + datetime.datetime.now().strftime("%Y-%m-%d_%H-%M-%S") + f"_{model.__class__.__name__}/"
     os.makedirs(save_dir, exist_ok=True)
 
-    train_engine = engine.Engine(model, epochs=epochs, batch_size=batch_size, grad_clip=1.0, ema_decay=ema_decay, image_size=image_size, accumulate_steps=accumulate_steps)
+    train_engine = engine.Engine(model, epochs=epochs, batch_size=batch_size, grad_clip=1.0, ema_decay=1, image_size=image_size, accumulate_steps=accumulate_steps)
     print(f"Logging to {save_dir + 'training.log'}")
     train_engine.train(device, optimizer, lr_scheduler, log_file=save_dir + "training.log")
     print("Training complete. Saving model to " + save_dir + "best_model.pth")

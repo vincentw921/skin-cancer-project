@@ -218,7 +218,7 @@ class UNet2DConditionalDiffuser(nn.Module):
 
         metadata = {
             "num_classes": self.num_classes,
-            "null_class_id": self.null_class_id,
+            "null_class_id": null_class,
             "image_size": self.image_size,
             "model_ckpt": self.model_ckpt,
             "has_lora": bool(save_lora),
