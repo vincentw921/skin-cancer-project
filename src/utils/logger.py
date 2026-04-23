@@ -18,7 +18,7 @@ class Logger:
             self.filename = self.config.get("filename", "training.log")
             self.file = open(self.filename, 'w')
             self.file.write(f"Training with {epochs} epochs, batch size {batch_size}, "
-                 f"learning rate, model {model.__class__.__name__}\n")
+                 f"learning rate, model {model}\n")
             self.file.flush()
         if self.config.get("trackio"):
             wandb.init(project="HAM10000_Classification",

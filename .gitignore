@@ -1,8 +1,12 @@
 *.jpg
 runs/*/best_model.pth/
 runs/*/best_model.pth
+runs/*/best.pt
+runs/*/last.pt
 runs/*/training.log
 *.safetensors
+old_segmentation_data/
+segmentation/
 data/
 __pycache__/
 *.pyc
