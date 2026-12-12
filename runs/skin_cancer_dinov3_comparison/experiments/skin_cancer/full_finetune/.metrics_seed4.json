@@ -1,0 +1,1 @@
+{"macro_auroc": 0.9633066521513813, "macro_precision": 0.9239066205429243, "macro_recall": 0.857811368022049, "macro_f1": 0.8854302577618932, "accuracy": 0.936127744510978, "balanced_accuracy": 0.857811368022049, "trainable_params": 85665799, "total_params": 85665799, "trainable_pct": 100.0, "best_val_metric": 0.9370629370629371, "best_val_acc": 0.9370629370629371}

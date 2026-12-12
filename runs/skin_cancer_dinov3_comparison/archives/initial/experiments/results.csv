@@ -1,0 +1,30 @@
+dataset,method,status,metric,mean,std,trainable_params,seeds
+skin_cancer,linear_probe,complete,accuracy,0.6843313373253495,0.005381361163490146,5383,0 1 2 3 4
+skin_cancer,linear_probe,complete,balanced_accuracy,0.7254288268767775,0.0048161358241147825,5383,0 1 2 3 4
+skin_cancer,linear_probe,complete,macro_auroc,0.9356139098621412,0.0009741424472215715,5383,0 1 2 3 4
+skin_cancer,linear_probe,complete,macro_precision,0.5178669297679629,0.003606524989694655,5383,0 1 2 3 4
+skin_cancer,linear_probe,complete,macro_recall,0.7254288268767775,0.0048161358241147825,5383,0 1 2 3 4
+skin_cancer,linear_probe,complete,macro_f1,0.5800735039989942,0.0031086862746414106,5383,0 1 2 3 4
+skin_cancer,full_finetune,complete,accuracy,0.9349301397205589,0.00207551240948953,85665799,0 1 2 3 4
+skin_cancer,full_finetune,complete,balanced_accuracy,0.8634063948127295,0.010388886630954695,85665799,0 1 2 3 4
+skin_cancer,full_finetune,complete,macro_auroc,0.9721007125360328,0.00600927567170583,85665799,0 1 2 3 4
+skin_cancer,full_finetune,complete,macro_precision,0.9221368772939297,0.007947320859391208,85665799,0 1 2 3 4
+skin_cancer,full_finetune,complete,macro_recall,0.8634063948127295,0.010388886630954695,85665799,0 1 2 3 4
+skin_cancer,full_finetune,complete,macro_f1,0.8882366203592731,0.005637046099051858,85665799,0 1 2 3 4
+skin_cancer,adaptformer,complete,accuracy,0.9311377245508983,0.0023405268262592107,1195015,0 1 2 3 4
+skin_cancer,adaptformer,complete,balanced_accuracy,0.8672081578140626,0.009914829522182986,1195015,0 1 2 3 4
+skin_cancer,adaptformer,complete,macro_auroc,0.9833436694923167,0.00218583728227924,1195015,0 1 2 3 4
+skin_cancer,adaptformer,complete,macro_precision,0.9080634971036673,0.004665456698818756,1195015,0 1 2 3 4
+skin_cancer,adaptformer,complete,macro_recall,0.8672081578140626,0.009914829522182986,1195015,0 1 2 3 4
+skin_cancer,adaptformer,complete,macro_f1,0.8840462146507775,0.005158143088617868,1195015,0 1 2 3 4
+skin_cancer,convpass,complete,accuracy,0.9252495009980042,0.004970019799596286,332935,0 1 2 3 4
+skin_cancer,convpass,complete,balanced_accuracy,0.8617249321639504,0.011968336375371133,332935,0 1 2 3 4
+skin_cancer,convpass,complete,macro_auroc,0.9836312784196638,0.003799382555818203,332935,0 1 2 3 4
+skin_cancer,convpass,complete,macro_precision,0.8928920543660496,0.019679964398244047,332935,0 1 2 3 4
+skin_cancer,convpass,complete,macro_recall,0.8617249321639504,0.011968336375371133,332935,0 1 2 3 4
+skin_cancer,convpass,complete,macro_f1,0.8743426394360856,0.013810087660154083,332935,0 1 2 3 4
+skin_cancer,mona,missing,,,,,
+skin_cancer,conv_adapter,missing,,,,,
+skin_cancer,telescopic,missing,,,,,
+skin_cancer,freqfit,missing,,,,,
+skin_cancer,lka,missing,,,,,

@@ -1,0 +1,11 @@
+{
+  "queue_directory": "/scr2/vincew/skin-cancer-research/runs/skin_cancer_dinov3_multiscale_20261111T195158Z",
+  "methods": [
+    "independent",
+    "shared_modulated",
+    "shared"
+  ],
+  "condition": "After all nine baseline methods finish successfully",
+  "dw_design": "multiscale",
+  "queue_pid": 2116405
+}

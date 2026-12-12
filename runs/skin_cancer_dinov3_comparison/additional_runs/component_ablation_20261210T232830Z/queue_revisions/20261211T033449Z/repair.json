@@ -1,0 +1,14 @@
+{
+  "cause": "Completion check incorrectly required history files emitted only by dual-checkpoint mode. Training completed successfully.",
+  "fix": "Validate final epochs from log, checkpoint existence and summary against all per-seed metrics; allow validated complete experiments to be skipped on resume.",
+  "completed_experiment": "dwconv_only",
+  "remaining_experiments": [
+    "dwconv_groupnorm",
+    "dwconv_pwconv"
+  ],
+  "checks": [
+    "Actual completed run accepted",
+    "Missing final epoch rejected",
+    "No changes to frozen training source"
+  ]
+}

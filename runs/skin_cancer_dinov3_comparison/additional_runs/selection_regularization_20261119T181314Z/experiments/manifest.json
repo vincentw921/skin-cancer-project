@@ -1,0 +1,391 @@
+{
+  "schema_version": 2,
+  "runs": [
+    {
+      "dataset": "skin_cancer",
+      "method": "adaptformer",
+      "label": "adaptformer",
+      "output_dir": "/scr2/vincew/skin-cancer-research/runs/skin_cancer_dinov3_comparison/additional_runs/selection_regularization_20261119T181314Z/experiments/skin_cancer/adaptformer",
+      "model_ckpt": "facebook/dinov3-vitb16-pretrain-lvd1689m",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "dw_design": null,
+      "command": [
+        "/scr2/vincew/skin-cancer-research/.venv/bin/python",
+        "/scr2/vincew/skin-cancer-research/runs/skin_cancer_dinov3_comparison/additional_runs/selection_regularization_20261119T181314Z/source_snapshot/src/main_avg.py",
+        "--dataset",
+        "skin_cancer",
+        "--model",
+        "dinov3",
+        "--model-ckpt",
+        "facebook/dinov3-vitb16-pretrain-lvd1689m",
+        "--method",
+        "adaptformer",
+        "--dual-checkpoint-selection",
+        "--epochs",
+        "100",
+        "--image-size",
+        "384",
+        "--batch-size",
+        "16",
+        "--adapter-lr",
+        "0.001",
+        "--head-lr",
+        "0.0001",
+        "--seeds",
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "--gpu-ids",
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "--output-dir",
+        "/scr2/vincew/skin-cancer-research/runs/skin_cancer_dinov3_comparison/additional_runs/selection_regularization_20261119T181314Z/experiments/skin_cancer/adaptformer"
+      ],
+      "status": "complete",
+      "model_settings": {
+        "model_ckpt": "facebook/dinov3-vitb16-pretrain-lvd1689m",
+        "image_size": 384,
+        "use_dw": false,
+        "lora_rank": 0,
+        "dw_config": null,
+        "dropout": 0.0,
+        "method": "adaptformer",
+        "baseline_config": {
+          "bottleneck": 64,
+          "dropout": 0.1,
+          "scale": 0.1
+        }
+      },
+      "gpu_assignment": [
+        {
+          "index": 0,
+          "uuid": "GPU-47fa3906-22d2-a3a0-ca31-789b066c6cd9"
+        },
+        {
+          "index": 1,
+          "uuid": "GPU-99f42e45-7ee8-3635-bdc6-0ff72644a821"
+        },
+        {
+          "index": 2,
+          "uuid": "GPU-e51abb88-9148-b2ad-b247-5addbb7c5dfe"
+        },
+        {
+          "index": 4,
+          "uuid": "GPU-d980d1ea-999c-523a-39f4-8968805f377d"
+        },
+        {
+          "index": 5,
+          "uuid": "GPU-29e268f1-23a6-e1f0-c583-6f5c8df80f64"
+        }
+      ],
+      "started_at": "2026-11-19T18:15:18.191712+00:00",
+      "returncode": 0,
+      "finished_at": "2026-11-19T20:29:37.479103+00:00"
+    },
+    {
+      "dataset": "skin_cancer",
+      "method": "independent",
+      "label": "dwconv_control",
+      "output_dir": "/scr2/vincew/skin-cancer-research/runs/skin_cancer_dinov3_comparison/additional_runs/selection_regularization_20261119T181314Z/experiments/skin_cancer/dwconv_control",
+      "model_ckpt": "facebook/dinov3-vitb16-pretrain-lvd1689m",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "dw_design": "single",
+      "command": [
+        "/scr2/vincew/skin-cancer-research/.venv/bin/python",
+        "/scr2/vincew/skin-cancer-research/runs/skin_cancer_dinov3_comparison/additional_runs/selection_regularization_20261119T181314Z/source_snapshot/src/main_avg.py",
+        "--dataset",
+        "skin_cancer",
+        "--model",
+        "dinov3",
+        "--model-ckpt",
+        "facebook/dinov3-vitb16-pretrain-lvd1689m",
+        "--adapter-mode",
+        "independent",
+        "--dual-checkpoint-selection",
+        "--epochs",
+        "100",
+        "--image-size",
+        "384",
+        "--batch-size",
+        "16",
+        "--adapter-lr",
+        "0.01",
+        "--head-lr",
+        "0.0001",
+        "--seeds",
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "--gpu-ids",
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "--output-dir",
+        "/scr2/vincew/skin-cancer-research/runs/skin_cancer_dinov3_comparison/additional_runs/selection_regularization_20261119T181314Z/experiments/skin_cancer/dwconv_control"
+      ],
+      "status": "complete",
+      "model_settings": {
+        "model_ckpt": "facebook/dinov3-vitb16-pretrain-lvd1689m",
+        "image_size": 384,
+        "use_dw": true,
+        "lora_rank": 0,
+        "dw_config": {
+          "pointwise_mix": true,
+          "pointwise_mix_mode": "grouped",
+          "pointwise_mix_groups": 8,
+          "spatial_gating": false,
+          "norm_type": "group",
+          "norm_position": "post",
+          "groupnorm_groups": 8,
+          "channel_shuffle": false,
+          "adapter_mode": "independent",
+          "dropout": 0.0
+        },
+        "dropout": 0.0,
+        "adapter_scale_init": 0.0001
+      },
+      "gpu_assignment": [
+        {
+          "index": 0,
+          "uuid": "GPU-47fa3906-22d2-a3a0-ca31-789b066c6cd9"
+        },
+        {
+          "index": 1,
+          "uuid": "GPU-99f42e45-7ee8-3635-bdc6-0ff72644a821"
+        },
+        {
+          "index": 2,
+          "uuid": "GPU-e51abb88-9148-b2ad-b247-5addbb7c5dfe"
+        },
+        {
+          "index": 4,
+          "uuid": "GPU-d980d1ea-999c-523a-39f4-8968805f377d"
+        },
+        {
+          "index": 5,
+          "uuid": "GPU-29e268f1-23a6-e1f0-c583-6f5c8df80f64"
+        }
+      ],
+      "started_at": "2026-11-19T20:29:37.741098+00:00",
+      "returncode": 0,
+      "finished_at": "2026-11-19T23:14:29.918983+00:00"
+    },
+    {
+      "dataset": "skin_cancer",
+      "method": "scopemix_scale_init_01",
+      "label": "dwconv_scale_01",
+      "output_dir": "/scr2/vincew/skin-cancer-research/runs/skin_cancer_dinov3_comparison/additional_runs/selection_regularization_20261119T181314Z/experiments/skin_cancer/dwconv_scale_01",
+      "model_ckpt": "facebook/dinov3-vitb16-pretrain-lvd1689m",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "dw_design": "single",
+      "command": [
+        "/scr2/vincew/skin-cancer-research/.venv/bin/python",
+        "/scr2/vincew/skin-cancer-research/runs/skin_cancer_dinov3_comparison/additional_runs/selection_regularization_20261119T181314Z/source_snapshot/src/main_avg.py",
+        "--dataset",
+        "skin_cancer",
+        "--model",
+        "dinov3",
+        "--model-ckpt",
+        "facebook/dinov3-vitb16-pretrain-lvd1689m",
+        "--scopemix-ablation",
+        "scale_init_01",
+        "--dual-checkpoint-selection",
+        "--epochs",
+        "100",
+        "--image-size",
+        "384",
+        "--batch-size",
+        "16",
+        "--adapter-lr",
+        "0.01",
+        "--head-lr",
+        "0.0001",
+        "--seeds",
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "--gpu-ids",
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "--output-dir",
+        "/scr2/vincew/skin-cancer-research/runs/skin_cancer_dinov3_comparison/additional_runs/selection_regularization_20261119T181314Z/experiments/skin_cancer/dwconv_scale_01"
+      ],
+      "status": "complete",
+      "model_settings": {
+        "model_ckpt": "facebook/dinov3-vitb16-pretrain-lvd1689m",
+        "image_size": 384,
+        "use_dw": true,
+        "lora_rank": 0,
+        "dw_config": {
+          "pointwise_mix": true,
+          "pointwise_mix_mode": "grouped",
+          "pointwise_mix_groups": 8,
+          "spatial_gating": false,
+          "norm_type": "group",
+          "norm_position": "post",
+          "groupnorm_groups": 8,
+          "channel_shuffle": false,
+          "adapter_mode": "independent",
+          "dropout": 0.0
+        },
+        "dropout": 0.0,
+        "adapter_scale_init": 0.1
+      },
+      "gpu_assignment": [
+        {
+          "index": 0,
+          "uuid": "GPU-47fa3906-22d2-a3a0-ca31-789b066c6cd9"
+        },
+        {
+          "index": 2,
+          "uuid": "GPU-e51abb88-9148-b2ad-b247-5addbb7c5dfe"
+        },
+        {
+          "index": 3,
+          "uuid": "GPU-4b2d47f4-9da4-29e3-7b39-a710af3a73e4"
+        },
+        {
+          "index": 6,
+          "uuid": "GPU-173f896d-1b71-3dc2-be2e-1828ed07d381"
+        },
+        {
+          "index": 7,
+          "uuid": "GPU-96557487-7d89-2fcf-7a45-223f88441710"
+        }
+      ],
+      "started_at": "2026-11-22T20:55:45.519631+00:00",
+      "returncode": 0,
+      "finished_at": "2026-11-22T23:41:18.013882+00:00"
+    },
+    {
+      "dataset": "skin_cancer",
+      "method": "scopemix_dropout_01",
+      "label": "dwconv_dropout_01",
+      "output_dir": "/scr2/vincew/skin-cancer-research/runs/skin_cancer_dinov3_comparison/additional_runs/selection_regularization_20261119T181314Z/experiments/skin_cancer/dwconv_dropout_01",
+      "model_ckpt": "facebook/dinov3-vitb16-pretrain-lvd1689m",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "dw_design": "single",
+      "command": [
+        "/scr2/vincew/skin-cancer-research/.venv/bin/python",
+        "/scr2/vincew/skin-cancer-research/runs/skin_cancer_dinov3_comparison/additional_runs/selection_regularization_20261119T181314Z/source_snapshot/src/main_avg.py",
+        "--dataset",
+        "skin_cancer",
+        "--model",
+        "dinov3",
+        "--model-ckpt",
+        "facebook/dinov3-vitb16-pretrain-lvd1689m",
+        "--scopemix-ablation",
+        "dropout_01",
+        "--dual-checkpoint-selection",
+        "--epochs",
+        "100",
+        "--image-size",
+        "384",
+        "--batch-size",
+        "16",
+        "--adapter-lr",
+        "0.01",
+        "--head-lr",
+        "0.0001",
+        "--seeds",
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "--gpu-ids",
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "--output-dir",
+        "/scr2/vincew/skin-cancer-research/runs/skin_cancer_dinov3_comparison/additional_runs/selection_regularization_20261119T181314Z/experiments/skin_cancer/dwconv_dropout_01"
+      ],
+      "status": "complete",
+      "model_settings": {
+        "model_ckpt": "facebook/dinov3-vitb16-pretrain-lvd1689m",
+        "image_size": 384,
+        "use_dw": true,
+        "lora_rank": 0,
+        "dw_config": {
+          "pointwise_mix": true,
+          "pointwise_mix_mode": "grouped",
+          "pointwise_mix_groups": 8,
+          "spatial_gating": false,
+          "norm_type": "group",
+          "norm_position": "post",
+          "groupnorm_groups": 8,
+          "channel_shuffle": false,
+          "adapter_mode": "independent",
+          "dropout": 0.1
+        },
+        "dropout": 0.0,
+        "adapter_scale_init": 0.0001
+      },
+      "gpu_assignment": [
+        {
+          "index": 0,
+          "uuid": "GPU-47fa3906-22d2-a3a0-ca31-789b066c6cd9"
+        },
+        {
+          "index": 1,
+          "uuid": "GPU-99f42e45-7ee8-3635-bdc6-0ff72644a821"
+        },
+        {
+          "index": 2,
+          "uuid": "GPU-e51abb88-9148-b2ad-b247-5addbb7c5dfe"
+        },
+        {
+          "index": 3,
+          "uuid": "GPU-4b2d47f4-9da4-29e3-7b39-a710af3a73e4"
+        },
+        {
+          "index": 4,
+          "uuid": "GPU-d980d1ea-999c-523a-39f4-8968805f377d"
+        }
+      ],
+      "started_at": "2026-11-22T23:41:18.291741+00:00",
+      "returncode": 0,
+      "finished_at": "2026-11-23T02:28:06.480447+00:00"
+    }
+  ]
+}

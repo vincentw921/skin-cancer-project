@@ -1,0 +1,8 @@
+{
+  "train_size": 7010,
+  "validation_size": 1001,
+  "test_size": 2004,
+  "batch_seed": 0,
+  "image_size": 384,
+  "batch_size": 16
+}

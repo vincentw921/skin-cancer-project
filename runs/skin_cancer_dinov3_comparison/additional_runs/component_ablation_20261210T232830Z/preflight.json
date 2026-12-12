@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "unit_tests": "4 ScopeMix tests passed, including topology, budgets, head/RNG matching, gradients, checkpoint reload, worker propagation",
+  "metadata_sha256": "3f9d3b044495bba8ba30abc24765a76c25c8973f0a8614eb4e8c1fd2466e36db",
+  "metadata_matches_reference": true,
+  "dataset_and_training_loop_byte_identical_to_reference": true,
+  "new_experiments": 3,
+  "new_seed_runs": 15,
+  "profile_gate": "All memory profiles must succeed before queue launch",
+  "memory_profiles_passed": 15,
+  "original_baseline_parameter_counts_match": true
+}

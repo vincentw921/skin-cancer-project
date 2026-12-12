@@ -1,0 +1,46 @@
+{
+  "dataset": "skin_cancer",
+  "method": "scopemix_dwconv_pwconv",
+  "model_ckpt": "facebook/dinov3-vitb16-pretrain-lvd1689m",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "trainable_params": 909330,
+  "total_params": 86569746,
+  "metrics": {
+    "accuracy": {
+      "mean": 0.9261477045908183,
+      "std": 0.0020874751161029715
+    },
+    "balanced_accuracy": {
+      "mean": 0.8681018853954624,
+      "std": 0.007007948660288778
+    },
+    "macro_auroc": {
+      "mean": 0.9810505258364876,
+      "std": 0.004510773656442972
+    },
+    "macro_precision": {
+      "mean": 0.8945925178504146,
+      "std": 0.007712818691211585
+    },
+    "macro_recall": {
+      "mean": 0.8681018853954624,
+      "std": 0.007007948660288778
+    },
+    "macro_f1": {
+      "mean": 0.8781932615949473,
+      "std": 0.004541507111298761
+    }
+  },
+  "dw_design": "single",
+  "scopemix_ablation": "dwconv_pwconv",
+  "selection_results": {},
+  "primary_selection": "accuracy",
+  "train_fraction": 1.0,
+  "training_subsets": {}
+}

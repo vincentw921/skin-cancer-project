@@ -1,0 +1,23 @@
+{
+  "repository": "/scr2/vincew/skin-cancer-research",
+  "environment": {
+    "PYTHONUNBUFFERED": "1",
+    "OMP_NUM_THREADS": "2",
+    "MKL_NUM_THREADS": "2",
+    "OPENBLAS_NUM_THREADS": "1",
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1",
+    "HF_HUB_DISABLE_PROGRESS_BARS": "1",
+    "HF_DATASETS_OFFLINE": "1",
+    "KAGGLEHUB_OFFLINE": "true"
+  },
+  "physical_gpu_indices": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "metadata_sha256": "3f9d3b044495bba8ba30abc24765a76c25c8973f0a8614eb4e8c1fd2466e36db",
+  "reference": "/scr2/vincew/skin-cancer-research/runs/skin_cancer_dinov3_comparison/additional_runs/scopemix_20261116T193803Z"
+}

@@ -1,0 +1,6 @@
+{
+  "state": "failed",
+  "updated_at": "2026-12-11T01:52:07.014074+00:00",
+  "queue_pid": 2057052,
+  "error": "[Errno 2] No such file or directory: '/scr2/vincew/skin-cancer-research/runs/skin_cancer_dinov3_comparison/additional_runs/component_ablation_20261210T232830Z/experiments/dwconv_only/history_seed0.jsonl'"
+}

@@ -1,0 +1,50 @@
+{
+  "dataset": "skin_cancer",
+  "medmnist_dataset": null,
+  "model": {
+    "class": "DinoV3BaselineClassifier",
+    "model_ckpt": "facebook/dinov3-vitb16-pretrain-lvd1689m",
+    "image_size": 384,
+    "use_dw": false,
+    "lora_rank": 0,
+    "dw_config": null,
+    "dropout": 0.0,
+    "method": "conv_adapter",
+    "baseline_config": {
+      "reduction": 16,
+      "kernel_size": 3
+    }
+  },
+  "model_ckpt": "facebook/dinov3-vitb16-pretrain-lvd1689m",
+  "image_size": 384,
+  "epochs": 100,
+  "batch_size": 16,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "gpu_ids": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "adapter_mode": "independent",
+  "method": "conv_adapter",
+  "full_finetune": false,
+  "lora_rank": 0,
+  "baseline_config": {
+    "reduction": 16,
+    "kernel_size": 3
+  },
+  "adapter_lr": 0.001,
+  "head_lr": 0.0001,
+  "backbone_lr": 2e-05,
+  "output_dir": "/scr2/vincew/skin-cancer-research/runs/skin_cancer_dinov3_remaining_20261113T183059Z/experiments/skin_cancer/conv_adapter",
+  "dataset_name": "skin_cancer",
+  "dw_config": null
+}

@@ -1,0 +1,42 @@
+skin_cancer 5-seed average (seeds: [0, 1, 2, 3, 4])
+Model: DinoV3ViTB16Classifier (facebook/dinov3-vitb16-pretrain-lvd1689m)
+Mode: scopemix_scale_init_01
+dw_config: {'pointwise_mix': True, 'pointwise_mix_mode': 'grouped', 'pointwise_mix_groups': 8, 'spatial_gating': False, 'norm_type': 'group', 'norm_position': 'post', 'groupnorm_groups': 8, 'channel_shuffle': False, 'adapter_mode': 'independent', 'dropout': 0.0}
+
+Trainable parameters: 926,226 / 86,586,642 (1.0697%)
+DW design: single; placement: parallel
+Adapter parameters (unique, including residual scales): 920,843
+  filters=903,936  norms=16,896  modulation=0  scales=11
+
+Test-set metrics (mean +/- std over 5 seeds):
+  accuracy                 0.9028 +/- 0.0341
+  balanced_accuracy        0.8469 +/- 0.0335
+  macro_auroc              0.9840 +/- 0.0073
+  macro_precision          0.8405 +/- 0.0546
+  macro_recall             0.8469 +/- 0.0335
+  macro_f1                 0.8397 +/- 0.0433
+
+Per-seed results:
+  seed 0: accuracy=0.9067  balanced_accuracy=0.8616  macro_auroc=0.9864  macro_precision=0.8360  macro_recall=0.8616  macro_f1=0.8437  best_val_acc=0.9171
+  seed 1: accuracy=0.9281  balanced_accuracy=0.8784  macro_auroc=0.9886  macro_precision=0.8838  macro_recall=0.8784  macro_f1=0.8770  best_val_acc=0.9381
+  seed 2: accuracy=0.9256  balanced_accuracy=0.8560  macro_auroc=0.9873  macro_precision=0.8789  macro_recall=0.8560  macro_f1=0.8643  best_val_acc=0.9271
+  seed 3: accuracy=0.9092  balanced_accuracy=0.8480  macro_auroc=0.9868  macro_precision=0.8548  macro_recall=0.8480  macro_f1=0.8473  best_val_acc=0.9221
+  seed 4: accuracy=0.8443  balanced_accuracy=0.7904  macro_auroc=0.9711  macro_precision=0.7490  macro_recall=0.7904  macro_f1=0.7661  best_val_acc=0.8472
+
+Test metrics selected by validation accuracy:
+  accuracy                 0.9028 +/- 0.0341
+  balanced_accuracy        0.8469 +/- 0.0335
+  macro_auroc              0.9840 +/- 0.0073
+  macro_precision          0.8405 +/- 0.0546
+  macro_recall             0.8469 +/- 0.0335
+  macro_f1                 0.8397 +/- 0.0433
+  selected_epochs: {'0': 76, '1': 99, '2': 71, '3': 90, '4': 91}
+
+Test metrics selected by validation macro_f1:
+  accuracy                 0.9017 +/- 0.0417
+  balanced_accuracy        0.8472 +/- 0.0429
+  macro_auroc              0.9836 +/- 0.0080
+  macro_precision          0.8402 +/- 0.0576
+  macro_recall             0.8472 +/- 0.0429
+  macro_f1                 0.8395 +/- 0.0518
+  selected_epochs: {'0': 85, '1': 99, '2': 76, '3': 90, '4': 81}

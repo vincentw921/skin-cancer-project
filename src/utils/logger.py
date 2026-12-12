@@ -13,7 +13,8 @@ class Logger:
         epochs = train_info.get("epochs", 0)
         batch_size = train_info.get("batch_size", 0)
         model = train_info.get("model", "unknown")
-        
+        run_name = train_info.get("run_name")
+
         if self.config.get("file"):
             self.filename = self.config.get("filename", "training.log")
             self.file = open(self.filename, 'w')
@@ -21,11 +22,11 @@ class Logger:
                  f"learning rate, model {model}\n")
             self.file.flush()
         if self.config.get("trackio"):
-            wandb.init(project="HAM10000_Classification",
+            wandb.init(project="skin-cancer-research",
+                name=run_name,
                 config={
                     "epochs": epochs,
                     "batch_size": batch_size,
-                    # "learning_rate": optimizer.param_groups[0]['lr'],
                     "model": model.__class__.__name__,
                 })
 

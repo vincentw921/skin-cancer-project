@@ -1,0 +1,18 @@
+{
+  "dataset": "skin_cancer",
+  "method": "full_finetune",
+  "output_dir": "/scr2/vincew/skin-cancer-research/runs/skin_cancer_dinov3_comparison/experiments/skin_cancer/full_finetune",
+  "model_ckpt": "facebook/dinov3-vitb16-pretrain-lvd1689m",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "status": "complete",
+  "source_launch": "initial",
+  "original_output_dir": "/scr2/vincew/skin-cancer-research/runs/skin_cancer_dinov3_9methods_20261111T192650Z/experiments/skin_cancer/full_finetune",
+  "dw_design": null,
+  "artifacts_available_before_consolidation": true
+}

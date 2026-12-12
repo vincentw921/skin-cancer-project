@@ -1,14 +1,49 @@
-*.jpg
-runs/*/best_model.pth/
-runs/*/best_model.pth
-runs/*/best.pt
-runs/*/last.pt
-runs/*/training.log
-*.safetensors
-old_segmentation_data/
-segmentation/
-data/
+# Local environments and caches
+.venv/
+venv/
 __pycache__/
-*.pyc
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.claude/
+.DS_Store
+
+# Local credentials and machine settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local datasets
+/classification_images/
+/segmentation_masks/
+/lung_cancer_data/
+/classification_cleaned.csv
+/classification_ground_truth.csv
+
+# Model weights, tensor data, and generated images
+*.pt
 *.pth
+*.ckpt
+*.safetensors
+*.npy
+*.npz
+*.h5
+*.hdf5
+*.pkl
+*.pickle
 *.png
+*.jpg
+*.jpeg
+*.tif
+*.tiff
+
+# Runtime outputs; retain experiment source, configs, and summary reports
+*.log
+*.jsonl
+*.pid
+*.lock
+!uv.lock

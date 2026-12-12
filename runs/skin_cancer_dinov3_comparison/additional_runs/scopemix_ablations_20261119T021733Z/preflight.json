@@ -1,0 +1,86 @@
+{
+  "passed": true,
+  "physical_gpu": 0,
+  "variants": [
+    {
+      "variant": "late_groups4",
+      "passed": true,
+      "train_loss": 1.9709408283233643,
+      "validation_loss": 2.128909111022949,
+      "adapter_counts": {
+        "adapter_filter_params": 1125120,
+        "adapter_norm_params": 16896,
+        "adapter_modulation_params": 0,
+        "adapter_scale_params": 11,
+        "adapter_params": 1142027
+      },
+      "trainable_params": 1147410,
+      "peak_allocated_MiB": 3763,
+      "split_sizes": [
+        7010,
+        1001,
+        2004
+      ]
+    },
+    {
+      "variant": "token_layernorm",
+      "passed": true,
+      "train_loss": 1.9709395170211792,
+      "validation_loss": 2.1289408206939697,
+      "adapter_counts": {
+        "adapter_filter_params": 903936,
+        "adapter_norm_params": 16896,
+        "adapter_modulation_params": 0,
+        "adapter_scale_params": 11,
+        "adapter_params": 920843
+      },
+      "trainable_params": 926226,
+      "peak_allocated_MiB": 3765,
+      "split_sizes": [
+        7010,
+        1001,
+        2004
+      ]
+    },
+    {
+      "variant": "channel_scale",
+      "passed": true,
+      "train_loss": 1.9708266258239746,
+      "validation_loss": 2.1288981437683105,
+      "adapter_counts": {
+        "adapter_filter_params": 903936,
+        "adapter_norm_params": 16896,
+        "adapter_modulation_params": 0,
+        "adapter_scale_params": 8448,
+        "adapter_params": 929280
+      },
+      "trainable_params": 934663,
+      "peak_allocated_MiB": 3764,
+      "split_sizes": [
+        7010,
+        1001,
+        2004
+      ]
+    },
+    {
+      "variant": "late_kernel5",
+      "passed": true,
+      "train_loss": 1.9709367752075195,
+      "validation_loss": 2.128889322280884,
+      "adapter_counts": {
+        "adapter_filter_params": 940800,
+        "adapter_norm_params": 16896,
+        "adapter_modulation_params": 0,
+        "adapter_scale_params": 11,
+        "adapter_params": 957707
+      },
+      "trainable_params": 963090,
+      "peak_allocated_MiB": 3764,
+      "split_sizes": [
+        7010,
+        1001,
+        2004
+      ]
+    }
+  ]
+}

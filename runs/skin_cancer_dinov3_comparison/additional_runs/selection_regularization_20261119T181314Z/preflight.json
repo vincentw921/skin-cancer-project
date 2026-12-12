@@ -1,0 +1,94 @@
+{
+  "passed": true,
+  "physical_gpu": 0,
+  "configurations": [
+    {
+      "configuration": "adaptformer",
+      "passed": true,
+      "settings": {
+        "dropout": 0.1,
+        "scale": 0.1,
+        "scale_trainable": false,
+        "dropout_location": "after ReLU, before up-projection"
+      },
+      "train_loss": 1.9708232879638672,
+      "validation": {
+        "accuracy": 0.0,
+        "macro_f1": 0.0
+      },
+      "trainable_params": 1195015,
+      "peak_allocated_MiB": 2724,
+      "split_sizes": [
+        7010,
+        1001,
+        2004
+      ]
+    },
+    {
+      "configuration": "dwconv_control",
+      "passed": true,
+      "settings": {
+        "dropout": 0.0,
+        "scale_init": 0.0001,
+        "scale_trainable": true,
+        "dropout_location": "after GroupNorm, before alpha"
+      },
+      "train_loss": 1.9708266258239746,
+      "validation": {
+        "accuracy": 0.0,
+        "macro_f1": 0.0
+      },
+      "trainable_params": 926226,
+      "peak_allocated_MiB": 3763,
+      "split_sizes": [
+        7010,
+        1001,
+        2004
+      ]
+    },
+    {
+      "configuration": "dwconv_scale_01",
+      "passed": true,
+      "settings": {
+        "dropout": 0.0,
+        "scale_init": 0.1,
+        "scale_trainable": true,
+        "dropout_location": "after GroupNorm, before alpha"
+      },
+      "train_loss": 1.9990737438201904,
+      "validation": {
+        "accuracy": 0.125,
+        "macro_f1": 0.03809523809523809
+      },
+      "trainable_params": 926226,
+      "peak_allocated_MiB": 3763,
+      "split_sizes": [
+        7010,
+        1001,
+        2004
+      ]
+    },
+    {
+      "configuration": "dwconv_dropout_01",
+      "passed": true,
+      "settings": {
+        "dropout": 0.1,
+        "scale_init": 0.0001,
+        "scale_trainable": true,
+        "dropout_location": "after GroupNorm, before alpha"
+      },
+      "train_loss": 1.9709397554397583,
+      "validation": {
+        "accuracy": 0.0,
+        "macro_f1": 0.0
+      },
+      "trainable_params": 926226,
+      "peak_allocated_MiB": 3839,
+      "split_sizes": [
+        7010,
+        1001,
+        2004
+      ]
+    }
+  ]
+}

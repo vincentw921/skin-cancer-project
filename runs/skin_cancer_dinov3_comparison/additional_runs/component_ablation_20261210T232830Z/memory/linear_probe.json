@@ -1,0 +1,43 @@
+{
+  "method": "linear_probe",
+  "model_settings": {
+    "model_ckpt": "facebook/dinov3-vitb16-pretrain-lvd1689m",
+    "image_size": 384,
+    "use_dw": false,
+    "lora_rank": 0,
+    "dw_config": null,
+    "dropout": 0.0,
+    "method": "linear_probe",
+    "baseline_config": {},
+    "num_classes": 7
+  },
+  "total_params": 85665799,
+  "trainable_params": 5383,
+  "fp32_weights_MiB": 326.78908920288086,
+  "optimizer_state_MiB": 0.04107666015625,
+  "peak_training_allocated_MiB": 609.228515625,
+  "peak_training_reserved_MiB": 746.0,
+  "peak_validation_allocated_MiB": 701.89013671875,
+  "peak_train_or_validation_allocated_MiB": 701.89013671875,
+  "batch_size": 16,
+  "image_size": 384,
+  "training_precision": "FP16 autocast; FP32 weights, gradients and AdamW state",
+  "validation_precision": "FP32",
+  "training_steps": 5,
+  "optimizer_steps": [
+    5.0,
+    5.0
+  ],
+  "losses": [
+    1.90946364402771,
+    1.895380973815918,
+    1.881436824798584,
+    1.8679777383804321,
+    1.8544409275054932
+  ],
+  "seconds": 1.2572993179783225,
+  "gpu": "NVIDIA RTX A5000",
+  "torch_version": "2.12.1+cu130",
+  "physical_gpu": "1",
+  "batch": "one fixed real augmented HAM10000 training batch, seed 0"
+}

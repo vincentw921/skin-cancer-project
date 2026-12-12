@@ -1,0 +1,24 @@
+skin_cancer 5-seed average (seeds: [0, 1, 2, 3, 4])
+Model: DinoV3ViTB16Classifier (facebook/dinov3-vitb16-pretrain-lvd1689m)
+Mode: scopemix_token_layernorm
+dw_config: {'pointwise_mix': True, 'pointwise_mix_mode': 'grouped', 'pointwise_mix_groups': 8, 'spatial_gating': False, 'norm_type': 'layer', 'norm_position': 'post', 'groupnorm_groups': 8, 'channel_shuffle': False, 'adapter_mode': 'independent'}
+
+Trainable parameters: 926,226 / 86,586,642 (1.0697%)
+DW design: single; placement: parallel
+Adapter parameters (unique, including residual scales): 920,843
+  filters=903,936  norms=16,896  modulation=0  scales=11
+
+Test-set metrics (mean +/- std over 5 seeds):
+  accuracy                 0.9250 +/- 0.0062
+  balanced_accuracy        0.8699 +/- 0.0128
+  macro_auroc              0.9848 +/- 0.0025
+  macro_precision          0.8812 +/- 0.0107
+  macro_recall             0.8699 +/- 0.0128
+  macro_f1                 0.8718 +/- 0.0119
+
+Per-seed results:
+  seed 0: accuracy=0.9341  balanced_accuracy=0.8902  macro_auroc=0.9843  macro_precision=0.8933  macro_recall=0.8902  macro_f1=0.8897  best_val_acc=0.9361
+  seed 1: accuracy=0.9172  balanced_accuracy=0.8593  macro_auroc=0.9842  macro_precision=0.8676  macro_recall=0.8593  macro_f1=0.8589  best_val_acc=0.9341
+  seed 2: accuracy=0.9266  balanced_accuracy=0.8746  macro_auroc=0.9867  macro_precision=0.8859  macro_recall=0.8746  macro_f1=0.8755  best_val_acc=0.9291
+  seed 3: accuracy=0.9227  balanced_accuracy=0.8632  macro_auroc=0.9876  macro_precision=0.8725  macro_recall=0.8632  macro_f1=0.8639  best_val_acc=0.9261
+  seed 4: accuracy=0.9242  balanced_accuracy=0.8621  macro_auroc=0.9812  macro_precision=0.8865  macro_recall=0.8621  macro_f1=0.8708  best_val_acc=0.9281

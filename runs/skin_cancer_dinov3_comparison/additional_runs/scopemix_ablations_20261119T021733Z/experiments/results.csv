@@ -1,0 +1,25 @@
+dataset,method,status,metric,mean,std,trainable_params,seeds,dw_design
+skin_cancer,scopemix_late_groups4,complete,accuracy,0.9306387225548903,0.0029731475268994466,1147410,0 1 2 3 4,single
+skin_cancer,scopemix_late_groups4,complete,balanced_accuracy,0.8762444448047233,0.005419554629367104,1147410,0 1 2 3 4,single
+skin_cancer,scopemix_late_groups4,complete,macro_auroc,0.9837256176513167,0.0034396462989409607,1147410,0 1 2 3 4,single
+skin_cancer,scopemix_late_groups4,complete,macro_precision,0.8879200315136611,0.007584564526527233,1147410,0 1 2 3 4,single
+skin_cancer,scopemix_late_groups4,complete,macro_recall,0.8762444448047233,0.005419554629367104,1147410,0 1 2 3 4,single
+skin_cancer,scopemix_late_groups4,complete,macro_f1,0.8786388541197498,0.005474614383016955,1147410,0 1 2 3 4,single
+skin_cancer,scopemix_token_layernorm,complete,accuracy,0.9249500998003992,0.006198480593555057,926226,0 1 2 3 4,single
+skin_cancer,scopemix_token_layernorm,complete,balanced_accuracy,0.8698982296112611,0.012774761446052031,926226,0 1 2 3 4,single
+skin_cancer,scopemix_token_layernorm,complete,macro_auroc,0.984790207393989,0.002509249579414931,926226,0 1 2 3 4,single
+skin_cancer,scopemix_token_layernorm,complete,macro_precision,0.8811671177901094,0.010696833725590488,926226,0 1 2 3 4,single
+skin_cancer,scopemix_token_layernorm,complete,macro_recall,0.8698982296112611,0.012774761446052031,926226,0 1 2 3 4,single
+skin_cancer,scopemix_token_layernorm,complete,macro_f1,0.871769469069268,0.011879931343085804,926226,0 1 2 3 4,single
+skin_cancer,scopemix_channel_scale,complete,accuracy,0.9266467065868265,0.004559797126371507,934663,0 1 2 3 4,single
+skin_cancer,scopemix_channel_scale,complete,balanced_accuracy,0.8803446992694454,0.008147762060261788,934663,0 1 2 3 4,single
+skin_cancer,scopemix_channel_scale,complete,macro_auroc,0.9881338474450875,0.0016244287739208443,934663,0 1 2 3 4,single
+skin_cancer,scopemix_channel_scale,complete,macro_precision,0.8814341998314024,0.006353785329673321,934663,0 1 2 3 4,single
+skin_cancer,scopemix_channel_scale,complete,macro_recall,0.8803446992694454,0.008147762060261788,934663,0 1 2 3 4,single
+skin_cancer,scopemix_channel_scale,complete,macro_f1,0.8777695637008882,0.007634475830141881,934663,0 1 2 3 4,single
+skin_cancer,scopemix_late_kernel5,complete,accuracy,0.9291417165668664,0.002733146494536738,963090,0 1 2 3 4,single
+skin_cancer,scopemix_late_kernel5,complete,balanced_accuracy,0.8709212413925581,0.01043323793614457,963090,0 1 2 3 4,single
+skin_cancer,scopemix_late_kernel5,complete,macro_auroc,0.9867955998914029,0.002427926586300117,963090,0 1 2 3 4,single
+skin_cancer,scopemix_late_kernel5,complete,macro_precision,0.8862416524630579,0.013447308171939284,963090,0 1 2 3 4,single
+skin_cancer,scopemix_late_kernel5,complete,macro_recall,0.8709212413925581,0.01043323793614457,963090,0 1 2 3 4,single
+skin_cancer,scopemix_late_kernel5,complete,macro_f1,0.8753958043695678,0.011039192133978816,963090,0 1 2 3 4,single

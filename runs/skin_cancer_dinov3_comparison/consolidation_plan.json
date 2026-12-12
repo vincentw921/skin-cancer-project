@@ -1,0 +1,988 @@
+{
+  "sources": {
+    "initial": "/scr2/vincew/skin-cancer-research/runs/skin_cancer_dinov3_9methods_20261111T192650Z",
+    "remaining": "/scr2/vincew/skin-cancer-research/runs/skin_cancer_dinov3_remaining_20261113T183059Z"
+  },
+  "target": "/scr2/vincew/skin-cancer-research/runs/skin_cancer_dinov3_comparison",
+  "selected_runs": [
+    {
+      "dataset": "skin_cancer",
+      "method": "linear_probe",
+      "output_dir": "/scr2/vincew/skin-cancer-research/runs/skin_cancer_dinov3_9methods_20261111T192650Z/experiments/skin_cancer/linear_probe",
+      "model_ckpt": "facebook/dinov3-vitb16-pretrain-lvd1689m",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "command": [
+        "/scr2/vincew/skin-cancer-research/.venv/bin/python",
+        "/scr2/vincew/skin-cancer-research/runs/skin_cancer_dinov3_9methods_20261111T192650Z/source_snapshot/src/main_avg.py",
+        "--dataset",
+        "skin_cancer",
+        "--method",
+        "linear_probe",
+        "--model-ckpt",
+        "facebook/dinov3-vitb16-pretrain-lvd1689m",
+        "--output-dir",
+        "/scr2/vincew/skin-cancer-research/runs/skin_cancer_dinov3_9methods_20261111T192650Z/experiments/skin_cancer/linear_probe",
+        "--batch-size",
+        "16",
+        "--seeds",
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "--gpu-ids",
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "--epochs",
+        "100",
+        "--image-size",
+        "384",
+        "--head-lr",
+        "0.0001",
+        "--backbone-lr",
+        "2e-05"
+      ],
+      "status": "complete",
+      "source_launch": "initial",
+      "original_output_dir": "/scr2/vincew/skin-cancer-research/runs/skin_cancer_dinov3_9methods_20261111T192650Z/experiments/skin_cancer/linear_probe",
+      "dw_design": null,
+      "artifacts_available_before_consolidation": true
+    },
+    {
+      "dataset": "skin_cancer",
+      "method": "full_finetune",
+      "output_dir": "/scr2/vincew/skin-cancer-research/runs/skin_cancer_dinov3_9methods_20261111T192650Z/experiments/skin_cancer/full_finetune",
+      "model_ckpt": "facebook/dinov3-vitb16-pretrain-lvd1689m",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "command": [
+        "/scr2/vincew/skin-cancer-research/.venv/bin/python",
+        "/scr2/vincew/skin-cancer-research/runs/skin_cancer_dinov3_9methods_20261111T192650Z/source_snapshot/src/main_avg.py",
+        "--dataset",
+        "skin_cancer",
+        "--method",
+        "full_finetune",
+        "--model-ckpt",
+        "facebook/dinov3-vitb16-pretrain-lvd1689m",
+        "--output-dir",
+        "/scr2/vincew/skin-cancer-research/runs/skin_cancer_dinov3_9methods_20261111T192650Z/experiments/skin_cancer/full_finetune",
+        "--batch-size",
+        "16",
+        "--seeds",
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "--gpu-ids",
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "--epochs",
+        "100",
+        "--image-size",
+        "384",
+        "--head-lr",
+        "0.0001",
+        "--backbone-lr",
+        "2e-05"
+      ],
+      "status": "complete",
+      "source_launch": "initial",
+      "original_output_dir": "/scr2/vincew/skin-cancer-research/runs/skin_cancer_dinov3_9methods_20261111T192650Z/experiments/skin_cancer/full_finetune",
+      "dw_design": null,
+      "artifacts_available_before_consolidation": true
+    },
+    {
+      "dataset": "skin_cancer",
+      "method": "adaptformer",
+      "output_dir": "/scr2/vincew/skin-cancer-research/runs/skin_cancer_dinov3_9methods_20261111T192650Z/experiments/skin_cancer/adaptformer",
+      "model_ckpt": "facebook/dinov3-vitb16-pretrain-lvd1689m",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "command": [
+        "/scr2/vincew/skin-cancer-research/.venv/bin/python",
+        "/scr2/vincew/skin-cancer-research/runs/skin_cancer_dinov3_9methods_20261111T192650Z/source_snapshot/src/main_avg.py",
+        "--dataset",
+        "skin_cancer",
+        "--method",
+        "adaptformer",
+        "--model-ckpt",
+        "facebook/dinov3-vitb16-pretrain-lvd1689m",
+        "--output-dir",
+        "/scr2/vincew/skin-cancer-research/runs/skin_cancer_dinov3_9methods_20261111T192650Z/experiments/skin_cancer/adaptformer",
+        "--batch-size",
+        "16",
+        "--seeds",
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "--gpu-ids",
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "--epochs",
+        "100",
+        "--image-size",
+        "384",
+        "--head-lr",
+        "0.0001",
+        "--backbone-lr",
+        "2e-05"
+      ],
+      "status": "complete",
+      "source_launch": "initial",
+      "original_output_dir": "/scr2/vincew/skin-cancer-research/runs/skin_cancer_dinov3_9methods_20261111T192650Z/experiments/skin_cancer/adaptformer",
+      "dw_design": null,
+      "artifacts_available_before_consolidation": true
+    },
+    {
+      "dataset": "skin_cancer",
+      "method": "convpass",
+      "output_dir": "/scr2/vincew/skin-cancer-research/runs/skin_cancer_dinov3_9methods_20261111T192650Z/experiments/skin_cancer/convpass",
+      "model_ckpt": "facebook/dinov3-vitb16-pretrain-lvd1689m",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "command": [
+        "/scr2/vincew/skin-cancer-research/.venv/bin/python",
+        "/scr2/vincew/skin-cancer-research/runs/skin_cancer_dinov3_9methods_20261111T192650Z/source_snapshot/src/main_avg.py",
+        "--dataset",
+        "skin_cancer",
+        "--method",
+        "convpass",
+        "--model-ckpt",
+        "facebook/dinov3-vitb16-pretrain-lvd1689m",
+        "--output-dir",
+        "/scr2/vincew/skin-cancer-research/runs/skin_cancer_dinov3_9methods_20261111T192650Z/experiments/skin_cancer/convpass",
+        "--batch-size",
+        "16",
+        "--seeds",
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "--gpu-ids",
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "--epochs",
+        "100",
+        "--image-size",
+        "384",
+        "--head-lr",
+        "0.0001",
+        "--backbone-lr",
+        "2e-05"
+      ],
+      "status": "complete",
+      "source_launch": "initial",
+      "original_output_dir": "/scr2/vincew/skin-cancer-research/runs/skin_cancer_dinov3_9methods_20261111T192650Z/experiments/skin_cancer/convpass",
+      "dw_design": null,
+      "artifacts_available_before_consolidation": true
+    },
+    {
+      "dataset": "skin_cancer",
+      "method": "mona",
+      "output_dir": "/scr2/vincew/skin-cancer-research/runs/skin_cancer_dinov3_9methods_20261111T192650Z/experiments/skin_cancer/mona",
+      "model_ckpt": "facebook/dinov3-vitb16-pretrain-lvd1689m",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "command": [
+        "/scr2/vincew/skin-cancer-research/.venv/bin/python",
+        "/scr2/vincew/skin-cancer-research/runs/skin_cancer_dinov3_9methods_20261111T192650Z/source_snapshot/src/main_avg.py",
+        "--dataset",
+        "skin_cancer",
+        "--method",
+        "mona",
+        "--model-ckpt",
+        "facebook/dinov3-vitb16-pretrain-lvd1689m",
+        "--output-dir",
+        "/scr2/vincew/skin-cancer-research/runs/skin_cancer_dinov3_9methods_20261111T192650Z/experiments/skin_cancer/mona",
+        "--batch-size",
+        "16",
+        "--seeds",
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "--gpu-ids",
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "--epochs",
+        "100",
+        "--image-size",
+        "384",
+        "--head-lr",
+        "0.0001",
+        "--backbone-lr",
+        "2e-05"
+      ],
+      "status": "failed",
+      "source_launch": "initial",
+      "original_output_dir": "/scr2/vincew/skin-cancer-research/runs/skin_cancer_dinov3_9methods_20261111T192650Z/experiments/skin_cancer/mona",
+      "dw_design": null,
+      "artifacts_available_before_consolidation": false,
+      "failure_reason": "Non-finite loss (NaN); all five seed workers exited unsuccessfully.",
+      "failure_log": "/scr2/vincew/skin-cancer-research/runs/skin_cancer_dinov3_comparison/archives/initial/logs/training.log",
+      "artifact_note": "Original method directory was already absent at consolidation; failure is preserved in the launch log."
+    },
+    {
+      "dataset": "skin_cancer",
+      "method": "conv_adapter",
+      "output_dir": "/scr2/vincew/skin-cancer-research/runs/skin_cancer_dinov3_remaining_20261113T183059Z/experiments/skin_cancer/conv_adapter",
+      "model_ckpt": "facebook/dinov3-vitb16-pretrain-lvd1689m",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "command": [
+        "/scr2/vincew/skin-cancer-research/.venv/bin/python",
+        "/scr2/vincew/skin-cancer-research/runs/skin_cancer_dinov3_remaining_20261113T183059Z/source_snapshot/src/main_avg.py",
+        "--dataset",
+        "skin_cancer",
+        "--method",
+        "conv_adapter",
+        "--model-ckpt",
+        "facebook/dinov3-vitb16-pretrain-lvd1689m",
+        "--output-dir",
+        "/scr2/vincew/skin-cancer-research/runs/skin_cancer_dinov3_remaining_20261113T183059Z/experiments/skin_cancer/conv_adapter",
+        "--batch-size",
+        "16",
+        "--seeds",
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "--gpu-ids",
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "--epochs",
+        "100",
+        "--image-size",
+        "384",
+        "--head-lr",
+        "0.0001",
+        "--backbone-lr",
+        "2e-05"
+      ],
+      "status": "complete",
+      "source_launch": "remaining",
+      "original_output_dir": "/scr2/vincew/skin-cancer-research/runs/skin_cancer_dinov3_remaining_20261113T183059Z/experiments/skin_cancer/conv_adapter",
+      "dw_design": null,
+      "artifacts_available_before_consolidation": true
+    },
+    {
+      "dataset": "skin_cancer",
+      "method": "telescopic",
+      "output_dir": "/scr2/vincew/skin-cancer-research/runs/skin_cancer_dinov3_9methods_20261111T192650Z/experiments/skin_cancer/telescopic",
+      "model_ckpt": "facebook/dinov3-vitb16-pretrain-lvd1689m",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "command": [
+        "/scr2/vincew/skin-cancer-research/.venv/bin/python",
+        "/scr2/vincew/skin-cancer-research/runs/skin_cancer_dinov3_9methods_20261111T192650Z/source_snapshot/src/main_avg.py",
+        "--dataset",
+        "skin_cancer",
+        "--method",
+        "telescopic",
+        "--model-ckpt",
+        "facebook/dinov3-vitb16-pretrain-lvd1689m",
+        "--output-dir",
+        "/scr2/vincew/skin-cancer-research/runs/skin_cancer_dinov3_9methods_20261111T192650Z/experiments/skin_cancer/telescopic",
+        "--batch-size",
+        "16",
+        "--seeds",
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "--gpu-ids",
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "--epochs",
+        "100",
+        "--image-size",
+        "384",
+        "--head-lr",
+        "0.0001",
+        "--backbone-lr",
+        "2e-05"
+      ],
+      "status": "not_started",
+      "source_launch": "initial",
+      "original_output_dir": "/scr2/vincew/skin-cancer-research/runs/skin_cancer_dinov3_9methods_20261111T192650Z/experiments/skin_cancer/telescopic",
+      "dw_design": null,
+      "artifacts_available_before_consolidation": false
+    },
+    {
+      "dataset": "skin_cancer",
+      "method": "freqfit",
+      "output_dir": "/scr2/vincew/skin-cancer-research/runs/skin_cancer_dinov3_remaining_20261113T183059Z/experiments/skin_cancer/freqfit",
+      "model_ckpt": "facebook/dinov3-vitb16-pretrain-lvd1689m",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "command": [
+        "/scr2/vincew/skin-cancer-research/.venv/bin/python",
+        "/scr2/vincew/skin-cancer-research/runs/skin_cancer_dinov3_remaining_20261113T183059Z/source_snapshot/src/main_avg.py",
+        "--dataset",
+        "skin_cancer",
+        "--method",
+        "freqfit",
+        "--model-ckpt",
+        "facebook/dinov3-vitb16-pretrain-lvd1689m",
+        "--output-dir",
+        "/scr2/vincew/skin-cancer-research/runs/skin_cancer_dinov3_remaining_20261113T183059Z/experiments/skin_cancer/freqfit",
+        "--batch-size",
+        "16",
+        "--seeds",
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "--gpu-ids",
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "--epochs",
+        "100",
+        "--image-size",
+        "384",
+        "--head-lr",
+        "0.0001",
+        "--backbone-lr",
+        "2e-05"
+      ],
+      "status": "complete",
+      "source_launch": "remaining",
+      "original_output_dir": "/scr2/vincew/skin-cancer-research/runs/skin_cancer_dinov3_remaining_20261113T183059Z/experiments/skin_cancer/freqfit",
+      "dw_design": null,
+      "artifacts_available_before_consolidation": true
+    },
+    {
+      "dataset": "skin_cancer",
+      "method": "lka",
+      "output_dir": "/scr2/vincew/skin-cancer-research/runs/skin_cancer_dinov3_remaining_20261113T183059Z/experiments/skin_cancer/lka",
+      "model_ckpt": "facebook/dinov3-vitb16-pretrain-lvd1689m",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "command": [
+        "/scr2/vincew/skin-cancer-research/.venv/bin/python",
+        "/scr2/vincew/skin-cancer-research/runs/skin_cancer_dinov3_remaining_20261113T183059Z/source_snapshot/src/main_avg.py",
+        "--dataset",
+        "skin_cancer",
+        "--method",
+        "lka",
+        "--model-ckpt",
+        "facebook/dinov3-vitb16-pretrain-lvd1689m",
+        "--output-dir",
+        "/scr2/vincew/skin-cancer-research/runs/skin_cancer_dinov3_remaining_20261113T183059Z/experiments/skin_cancer/lka",
+        "--batch-size",
+        "16",
+        "--seeds",
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "--gpu-ids",
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "--epochs",
+        "100",
+        "--image-size",
+        "384",
+        "--head-lr",
+        "0.0001",
+        "--backbone-lr",
+        "2e-05"
+      ],
+      "status": "failed",
+      "source_launch": "remaining",
+      "original_output_dir": "/scr2/vincew/skin-cancer-research/runs/skin_cancer_dinov3_remaining_20261113T183059Z/experiments/skin_cancer/lka",
+      "dw_design": null,
+      "artifacts_available_before_consolidation": true,
+      "failure_reason": "Non-finite loss (NaN); all five seed workers exited unsuccessfully.",
+      "failure_log": "/scr2/vincew/skin-cancer-research/runs/skin_cancer_dinov3_comparison/archives/remaining/logs/training.log"
+    }
+  ],
+  "artifact_fingerprints_before": {
+    "linear_probe/best_seed1.pt": [
+      66311,
+      66271183,
+      342745830,
+      1794453514459302005
+    ],
+    "linear_probe/summary.json": [
+      66311,
+      66271191,
+      830,
+      1794457233869911139
+    ],
+    "linear_probe/config.json": [
+      66311,
+      66271177,
+      958,
+      1794451128867043020
+    ],
+    "linear_probe/summary.txt": [
+      66311,
+      66271190,
+      1376,
+      1794457233868911154
+    ],
+    "linear_probe/.metrics_seed1.json": [
+      66311,
+      66271186,
+      400,
+      1794457221818093767
+    ],
+    "linear_probe/.metrics_seed3.json": [
+      66311,
+      66271187,
+      403,
+      1794457223657065905
+    ],
+    "linear_probe/best_seed2.pt": [
+      66311,
+      66271181,
+      342745830,
+      1794455224676074541
+    ],
+    "linear_probe/.metrics_seed2.json": [
+      66311,
+      66271189,
+      402,
+      1794457232375933782
+    ],
+    "linear_probe/best_seed4.pt": [
+      66311,
+      66271180,
+      342745830,
+      1794454567567748450
+    ],
+    "linear_probe/.metrics_seed0.json": [
+      66311,
+      66271188,
+      402,
+      1794457227164012767
+    ],
+    "linear_probe/.metrics_seed4.json": [
+      66311,
+      66271185,
+      402,
+      1794457178203753971
+    ],
+    "linear_probe/best_seed0.pt": [
+      66311,
+      66271182,
+      342745830,
+      1794456176255903946
+    ],
+    "linear_probe/best_seed3.pt": [
+      66311,
+      66271184,
+      342745830,
+      1794455930422537941
+    ],
+    "full_finetune/best_seed1.pt": [
+      66311,
+      66271197,
+      342745766,
+      1794465058540035502
+    ],
+    "full_finetune/summary.json": [
+      66311,
+      66271205,
+      829,
+      1794467164190470358
+    ],
+    "full_finetune/config.json": [
+      66311,
+      66271193,
+      900,
+      1794457233930910214
+    ],
+    "full_finetune/summary.txt": [
+      66311,
+      66271204,
+      1331,
+      1794508140687726793
+    ],
+    "full_finetune/.metrics_seed1.json": [
+      66311,
+      66271203,
+      366,
+      1794467162125501891
+    ],
+    "full_finetune/.metrics_seed3.json": [
+      66311,
+      66271201,
+      367,
+      1794467105989357643
+    ],
+    "full_finetune/best_seed2.pt": [
+      66311,
+      66271198,
+      342745766,
+      1794464064203627024
+    ],
+    "full_finetune/.metrics_seed2.json": [
+      66311,
+      66271202,
+      366,
+      1794467146847735215
+    ],
+    "full_finetune/best_seed4.pt": [
+      66311,
+      66271194,
+      342745766,
+      1794464920312185916
+    ],
+    "full_finetune/.metrics_seed0.json": [
+      66311,
+      66271199,
+      369,
+      1794466935479930695
+    ],
+    "full_finetune/.metrics_seed4.json": [
+      66311,
+      66271200,
+      367,
+      1794466972914366091
+    ],
+    "full_finetune/best_seed0.pt": [
+      66311,
+      66271195,
+      342745766,
+      1794462656281874625
+    ],
+    "full_finetune/best_seed3.pt": [
+      66311,
+      66271196,
+      342745766,
+      1794464232463957771
+    ],
+    "adaptformer/best_seed1.pt": [
+      66311,
+      66271211,
+      347522774,
+      1794473018627245148
+    ],
+    "adaptformer/summary.json": [
+      66311,
+      66271219,
+      828,
+      1794475211741012733
+    ],
+    "adaptformer/config.json": [
+      66311,
+      66271207,
+      1087,
+      1794467164257469335
+    ],
+    "adaptformer/summary.txt": [
+      66311,
+      66271218,
+      1433,
+      1794475211740012748
+    ],
+    "adaptformer/.metrics_seed1.json": [
+      66311,
+      66271217,
+      408,
+      1794475209728043373
+    ],
+    "adaptformer/.metrics_seed3.json": [
+      66311,
+      66271215,
+      408,
+      1794475123545355974
+    ],
+    "adaptformer/best_seed2.pt": [
+      66311,
+      66271212,
+      347522774,
+      1794474572949797815
+    ],
+    "adaptformer/.metrics_seed2.json": [
+      66311,
+      66271216,
+      410,
+      1794475159357810345
+    ],
+    "adaptformer/best_seed4.pt": [
+      66311,
+      66271209,
+      347522774,
+      1794474034412267521
+    ],
+    "adaptformer/.metrics_seed0.json": [
+      66311,
+      66271213,
+      407,
+      1794475079179032333
+    ],
+    "adaptformer/.metrics_seed4.json": [
+      66311,
+      66271214,
+      408,
+      1794475085831930880
+    ],
+    "adaptformer/best_seed0.pt": [
+      66311,
+      66271208,
+      347522774,
+      1794473393379211336
+    ],
+    "adaptformer/best_seed3.pt": [
+      66311,
+      66271210,
+      347522774,
+      1794473425693615587
+    ],
+    "convpass/best_seed1.pt": [
+      66311,
+      66271224,
+      344107766,
+      1794482681493384703
+    ],
+    "convpass/summary.json": [
+      66311,
+      66271233,
+      824,
+      1794484091599434687
+    ],
+    "convpass/config.json": [
+      66311,
+      66271221,
+      1076,
+      1794475211796011895
+    ],
+    "convpass/summary.txt": [
+      66311,
+      66271232,
+      1425,
+      1794508142241720499
+    ],
+    "convpass/.metrics_seed1.json": [
+      66311,
+      66271229,
+      408,
+      1794484024133512633
+    ],
+    "convpass/.metrics_seed3.json": [
+      66311,
+      66271230,
+      408,
+      1794484037217302801
+    ],
+    "convpass/best_seed2.pt": [
+      66311,
+      66271226,
+      344107766,
+      1794483273329682132
+    ],
+    "convpass/.metrics_seed2.json": [
+      66311,
+      66271231,
+      406,
+      1794484089260471896
+    ],
+    "convpass/best_seed4.pt": [
+      66311,
+      66271222,
+      344107766,
+      1794482051185019705
+    ],
+    "convpass/.metrics_seed0.json": [
+      66311,
+      66271228,
+      404,
+      1794483958070578402
+    ],
+    "convpass/.metrics_seed4.json": [
+      66311,
+      66271227,
+      407,
+      1794483888061720457
+    ],
+    "convpass/best_seed0.pt": [
+      66311,
+      66271223,
+      344107766,
+      1794482630828139510
+    ],
+    "convpass/best_seed3.pt": [
+      66311,
+      66271225,
+      344107766,
+      1794482266933646483
+    ],
+    "conv_adapter/best_seed1.pt": [
+      66311,
+      66720670,
+      344945058,
+      1794606406340257322
+    ],
+    "conv_adapter/summary.json": [
+      66311,
+      66720677,
+      828,
+      1794607526902356207
+    ],
+    "conv_adapter/config.json": [
+      66311,
+      66720656,
+      1055,
+      1794598487710281026
+    ],
+    "conv_adapter/summary.txt": [
+      66311,
+      66720676,
+      1417,
+      1794607526901356226
+    ],
+    "conv_adapter/.metrics_seed1.json": [
+      66311,
+      66720674,
+      406,
+      1794607502340814338
+    ],
+    "conv_adapter/.metrics_seed3.json": [
+      66311,
+      66720673,
+      406,
+      1794607399799726970
+    ],
+    "conv_adapter/best_seed2.pt": [
+      66311,
+      66720669,
+      344945058,
+      1794605167085372344
+    ],
+    "conv_adapter/.metrics_seed2.json": [
+      66311,
+      66720675,
+      408,
+      1794607524991391851
+    ],
+    "conv_adapter/best_seed4.pt": [
+      66311,
+      66720667,
+      344945058,
+      1794606543606696980
+    ],
+    "conv_adapter/.metrics_seed0.json": [
+      66311,
+      66720671,
+      408,
+      1794607348411685477
+    ],
+    "conv_adapter/.metrics_seed4.json": [
+      66311,
+      66720672,
+      406,
+      1794607367069337468
+    ],
+    "conv_adapter/best_seed0.pt": [
+      66311,
+      66720661,
+      344945058,
+      1794606440120627239
+    ],
+    "conv_adapter/best_seed3.pt": [
+      66311,
+      66720668,
+      344945058,
+      1794606577727060556
+    ],
+    "freqfit/best_seed1.pt": [
+      66311,
+      66720682,
+      364139594,
+      1794614345480740824
+    ],
+    "freqfit/summary.json": [
+      66311,
+      66720691,
+      823,
+      1794617312187136196
+    ],
+    "freqfit/config.json": [
+      66311,
+      66720679,
+      944,
+      1794607526965355032
+    ],
+    "freqfit/summary.txt": [
+      66311,
+      66720690,
+      1383,
+      1794617312187136196
+    ],
+    "freqfit/.metrics_seed1.json": [
+      66311,
+      66720688,
+      410,
+      1794617307283179969
+    ],
+    "freqfit/.metrics_seed3.json": [
+      66311,
+      66720687,
+      410,
+      1794617226337861052
+    ],
+    "freqfit/best_seed2.pt": [
+      66311,
+      66720684,
+      364139594,
+      1794613869558578538
+    ],
+    "freqfit/.metrics_seed2.json": [
+      66311,
+      66720689,
+      410,
+      1794617310249153527
+    ],
+    "freqfit/best_seed4.pt": [
+      66311,
+      66720681,
+      364139594,
+      1794614029412036376
+    ],
+    "freqfit/.metrics_seed0.json": [
+      66311,
+      66720686,
+      408,
+      1794617160336352471
+    ],
+    "freqfit/.metrics_seed4.json": [
+      66311,
+      66720685,
+      410,
+      1794617094811775123
+    ],
+    "freqfit/best_seed0.pt": [
+      66311,
+      66720680,
+      364139594,
+      1794614473434372420
+    ],
+    "freqfit/best_seed3.pt": [
+      66311,
+      66720683,
+      364139594,
+      1794615847245234741
+    ],
+    "lka/best_seed1.pt": [
+      66311,
+      66720697,
+      345962326,
+      1794617488000406660
+    ],
+    "lka/config.json": [
+      66311,
+      66720693,
+      1122,
+      1794617312254135596
+    ],
+    "lka/best_seed2.pt": [
+      66311,
+      66720696,
+      345962326,
+      1794617487062416623
+    ],
+    "lka/best_seed4.pt": [
+      66311,
+      66720698,
+      345962326,
+      1794618020551926412
+    ],
+    "lka/best_seed0.pt": [
+      66311,
+      66720694,
+      345962326,
+      1794618147475222285
+    ],
+    "lka/best_seed3.pt": [
+      66311,
+      66720695,
+      345962326,
+      1794617654682536031
+    ]
+  }
+}

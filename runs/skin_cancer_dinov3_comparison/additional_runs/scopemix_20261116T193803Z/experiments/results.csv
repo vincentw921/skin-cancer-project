@@ -1,0 +1,7 @@
+dataset,method,status,metric,mean,std,trainable_params,seeds,dw_design
+skin_cancer,independent,complete,accuracy,0.9289421157684631,0.0031677784926354875,926226,0 1 2 3 4,single
+skin_cancer,independent,complete,balanced_accuracy,0.8746615997027101,0.010124238735645113,926226,0 1 2 3 4,single
+skin_cancer,independent,complete,macro_auroc,0.9873918024979437,0.0026714471614704824,926226,0 1 2 3 4,single
+skin_cancer,independent,complete,macro_precision,0.8847807279558342,0.0069935328622613485,926226,0 1 2 3 4,single
+skin_cancer,independent,complete,macro_recall,0.8746615997027101,0.010124238735645113,926226,0 1 2 3 4,single
+skin_cancer,independent,complete,macro_f1,0.8769552578006434,0.004479074646206004,926226,0 1 2 3 4,single

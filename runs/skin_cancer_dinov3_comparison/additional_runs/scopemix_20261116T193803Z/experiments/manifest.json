@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "runs": [
+    {
+      "dataset": "skin_cancer",
+      "method": "independent",
+      "output_dir": "/scr2/vincew/skin-cancer-research/runs/skin_cancer_dinov3_comparison/additional_runs/scopemix_20261116T193803Z/experiments/skin_cancer/independent",
+      "model_ckpt": "facebook/dinov3-vitb16-pretrain-lvd1689m",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "dw_design": "single",
+      "command": [
+        "/scr2/vincew/skin-cancer-research/.venv/bin/python",
+        "/scr2/vincew/skin-cancer-research/runs/skin_cancer_dinov3_comparison/additional_runs/scopemix_20261116T193803Z/source_snapshot/src/main_avg.py",
+        "--dataset",
+        "skin_cancer",
+        "--adapter-mode",
+        "independent",
+        "--model-ckpt",
+        "facebook/dinov3-vitb16-pretrain-lvd1689m",
+        "--output-dir",
+        "/scr2/vincew/skin-cancer-research/runs/skin_cancer_dinov3_comparison/additional_runs/scopemix_20261116T193803Z/experiments/skin_cancer/independent",
+        "--batch-size",
+        "16",
+        "--seeds",
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "--gpu-ids",
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "--epochs",
+        "100",
+        "--image-size",
+        "384",
+        "--adapter-lr",
+        "0.01",
+        "--head-lr",
+        "0.0001",
+        "--backbone-lr",
+        "2e-05",
+        "--dw-design",
+        "single"
+      ]
+    }
+  ]
+}

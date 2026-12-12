@@ -1,0 +1,20 @@
+{
+  "methods": [
+    "full_finetune",
+    "linear_probe",
+    "lora_rank8",
+    "lora_rank16",
+    "lora_rank32",
+    "convpass",
+    "conv_adapter",
+    "freqfit",
+    "dwconv",
+    "scopemix_g16",
+    "scopemix_g8",
+    "scopemix_r8",
+    "scopemix_r16",
+    "dwconv_groupnorm",
+    "dwconv_pwconv"
+  ],
+  "passed": true
+}

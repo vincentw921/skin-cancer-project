@@ -1,0 +1,10 @@
+[project]
+name = "skin-cancer-project"
+version = "0.1.0"
+description = "Medical-image classifier and adapter experiments"
+readme = "../README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "scikit-learn>=1.7.2",
+    "transformers>=4.40,<5",
+]

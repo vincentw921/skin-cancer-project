@@ -1,0 +1,64 @@
+{
+  "dataset": "skin_cancer",
+  "medmnist_dataset": null,
+  "model": {
+    "class": "DinoV3ViTB16Classifier",
+    "model_ckpt": "facebook/dinov3-vitb16-pretrain-lvd1689m",
+    "image_size": 384,
+    "use_dw": true,
+    "lora_rank": 0,
+    "dw_config": {
+      "pointwise_mix": true,
+      "pointwise_mix_mode": "grouped",
+      "pointwise_mix_groups": 8,
+      "spatial_gating": false,
+      "norm_type": "layer",
+      "norm_position": "post",
+      "groupnorm_groups": 8,
+      "channel_shuffle": false,
+      "adapter_mode": "independent"
+    },
+    "dropout": 0.0
+  },
+  "model_ckpt": "facebook/dinov3-vitb16-pretrain-lvd1689m",
+  "image_size": 384,
+  "epochs": 100,
+  "batch_size": 16,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "gpu_ids": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "adapter_mode": "independent",
+  "method": null,
+  "full_finetune": false,
+  "lora_rank": 0,
+  "dw_design": "single",
+  "scopemix_ablation": "token_layernorm",
+  "baseline_config": {},
+  "adapter_lr": 0.01,
+  "head_lr": 0.0001,
+  "backbone_lr": 2e-05,
+  "output_dir": "/scr2/vincew/skin-cancer-research/runs/skin_cancer_dinov3_comparison/additional_runs/scopemix_ablations_20261119T021733Z/experiments/skin_cancer/scopemix_token_layernorm",
+  "dataset_name": "skin_cancer",
+  "dw_config": {
+    "pointwise_mix": true,
+    "pointwise_mix_mode": "grouped",
+    "pointwise_mix_groups": 8,
+    "spatial_gating": false,
+    "norm_type": "layer",
+    "norm_position": "post",
+    "groupnorm_groups": 8,
+    "channel_shuffle": false,
+    "adapter_mode": "independent"
+  }
+}

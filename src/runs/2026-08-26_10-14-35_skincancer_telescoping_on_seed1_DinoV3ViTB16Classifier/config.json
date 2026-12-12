@@ -1,0 +1,132 @@
+{
+  "model": {
+    "class": "DinoV3ViTB16Classifier",
+    "model_ckpt": "facebook/dinov3-vitb16-pretrain-lvd1689m",
+    "num_classes": 7,
+    "image_size": 384,
+    "dropout": 0.0,
+    "use_dw": true,
+    "lora_rank": 0,
+    "dw_config": {
+      "norm_type": "group",
+      "pointwise_mix": true,
+      "pointwise_mix_mode": "grouped",
+      "pointwise_mix_groups": 8,
+      "pointwise_mix_rank": 8,
+      "channel_shuffle": false,
+      "kernel_size": 3,
+      "spatial_gating": false,
+      "telescope": false,
+      "telescoping": true,
+      "groupnorm_groups": 8,
+      "norm_position": "post"
+    }
+  },
+  "optimizer": {
+    "class": "AdamW",
+    "param_groups": [
+      {
+        "lr": 2e-05,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0001,
+        "amsgrad": false,
+        "maximize": false,
+        "foreach": null,
+        "capturable": false,
+        "differentiable": false,
+        "fused": null,
+        "decoupled_weight_decay": true,
+        "initial_lr": 2e-05
+      },
+      {
+        "lr": 0.0001,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0001,
+        "amsgrad": false,
+        "maximize": false,
+        "foreach": null,
+        "capturable": false,
+        "differentiable": false,
+        "fused": null,
+        "decoupled_weight_decay": true,
+        "initial_lr": 0.0001
+      },
+      {
+        "lr": 0.01,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0001,
+        "amsgrad": false,
+        "maximize": false,
+        "foreach": null,
+        "capturable": false,
+        "differentiable": false,
+        "fused": null,
+        "decoupled_weight_decay": true,
+        "initial_lr": 0.01
+      },
+      {
+        "lr": 0.0001,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0001,
+        "amsgrad": false,
+        "maximize": false,
+        "foreach": null,
+        "capturable": false,
+        "differentiable": false,
+        "fused": null,
+        "decoupled_weight_decay": true,
+        "initial_lr": 0.0001
+      }
+    ]
+  },
+  "scheduler": {
+    "class": "CosineAnnealingWarmRestarts",
+    "T_0": 100,
+    "T_i": 100,
+    "T_mult": 2,
+    "eta_min": 1e-06,
+    "T_cur": 0,
+    "base_lrs": [
+      2e-05,
+      0.0001,
+      0.01,
+      0.0001
+    ],
+    "last_epoch": 0,
+    "_step_count": 0,
+    "_is_initial": false,
+    "_get_lr_called_within_step": false,
+    "_last_lr": [
+      2e-05,
+      0.0001,
+      0.01,
+      0.0001
+    ]
+  },
+  "criterion": {
+    "class": "CrossEntropyLoss",
+    "label_smoothing": 0.05
+  },
+  "mixup_alpha": 0.2,
+  "cutmix_alpha": 1.0,
+  "batch_size": 16,
+  "epochs": 100,
+  "device": "cuda:0",
+  "seed": 1
+}

@@ -1,0 +1,23 @@
+skin_cancer 5-seed average (seeds: [0, 1, 2, 3, 4])
+Model: DinoV3BaselineClassifier (facebook/dinov3-vitb16-pretrain-lvd1689m)
+Mode: linear_probe
+dw_config: None
+
+Trainable parameters: 5,383 / 85,665,799 (0.0063%)
+Baseline adapter parameters: 0
+baseline_config: {}
+
+Test-set metrics (mean +/- std over 5 seeds):
+  accuracy                 0.6843 +/- 0.0054
+  balanced_accuracy        0.7254 +/- 0.0048
+  macro_auroc              0.9356 +/- 0.0010
+  macro_precision          0.5179 +/- 0.0036
+  macro_recall             0.7254 +/- 0.0048
+  macro_f1                 0.5801 +/- 0.0031
+
+Per-seed results:
+  seed 0: accuracy=0.6761  balanced_accuracy=0.7183  macro_auroc=0.9355  macro_precision=0.5165  macro_recall=0.7183  macro_f1=0.5763  best_val_acc=0.6583
+  seed 1: accuracy=0.6876  balanced_accuracy=0.7248  macro_auroc=0.9343  macro_precision=0.5188  macro_recall=0.7248  macro_f1=0.5818  best_val_acc=0.6733
+  seed 2: accuracy=0.6891  balanced_accuracy=0.7243  macro_auroc=0.9369  macro_precision=0.5235  macro_recall=0.7243  macro_f1=0.5842  best_val_acc=0.6743
+  seed 3: accuracy=0.6816  balanced_accuracy=0.7307  macro_auroc=0.9360  macro_precision=0.5137  macro_recall=0.7307  macro_f1=0.5800  best_val_acc=0.6583
+  seed 4: accuracy=0.6871  balanced_accuracy=0.7290  macro_auroc=0.9353  macro_precision=0.5169  macro_recall=0.7290  macro_f1=0.5781  best_val_acc=0.6693

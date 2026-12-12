@@ -1,0 +1,13 @@
+{
+  "state": "failed",
+  "updated_at": "2026-11-12T11:52:32.695306+00:00",
+  "queue_pid": 2112666,
+  "returncode": 1,
+  "physical_gpu_indices": [
+    0,
+    4,
+    5,
+    6,
+    7
+  ]
+}

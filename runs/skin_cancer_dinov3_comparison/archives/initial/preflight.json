@@ -1,0 +1,65 @@
+[
+  {
+    "method": "linear_probe",
+    "train_loss": 1.874769687652588,
+    "validation_loss": 1.8542581796646118,
+    "peak_allocated_MiB": 702,
+    "trainable_params": 5383
+  },
+  {
+    "method": "full_finetune",
+    "train_loss": 1.8671104907989502,
+    "validation_loss": 1.874518632888794,
+    "peak_allocated_MiB": 4547,
+    "trainable_params": 85665799
+  },
+  {
+    "method": "adaptformer",
+    "train_loss": 1.8671104907989502,
+    "validation_loss": 1.7797496318817139,
+    "peak_allocated_MiB": 2731,
+    "trainable_params": 1195015
+  },
+  {
+    "method": "convpass",
+    "train_loss": 1.8671104907989502,
+    "validation_loss": 1.7091495990753174,
+    "peak_allocated_MiB": 2974,
+    "trainable_params": 332935
+  },
+  {
+    "method": "mona",
+    "train_loss": 1.9084620475769043,
+    "validation_loss": 1.7104536294937134,
+    "peak_allocated_MiB": 4430,
+    "trainable_params": 2690311
+  },
+  {
+    "method": "conv_adapter",
+    "train_loss": 1.9755057096481323,
+    "validation_loss": 1.969390869140625,
+    "peak_allocated_MiB": 2896,
+    "trainable_params": 549703
+  },
+  {
+    "method": "telescopic",
+    "train_loss": 1.8768718242645264,
+    "validation_loss": 1.7582168579101562,
+    "peak_allocated_MiB": 3304,
+    "trainable_params": 660595
+  },
+  {
+    "method": "freqfit",
+    "train_loss": 1.8709214925765991,
+    "validation_loss": 1.6926368474960327,
+    "peak_allocated_MiB": 3676,
+    "trainable_params": 5350663
+  },
+  {
+    "method": "lka",
+    "train_loss": 1.860990047454834,
+    "validation_loss": 1.688861608505249,
+    "peak_allocated_MiB": 3353,
+    "trainable_params": 804487
+  }
+]

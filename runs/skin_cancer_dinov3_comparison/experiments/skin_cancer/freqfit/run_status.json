@@ -1,0 +1,18 @@
+{
+  "dataset": "skin_cancer",
+  "method": "freqfit",
+  "output_dir": "/scr2/vincew/skin-cancer-research/runs/skin_cancer_dinov3_comparison/experiments/skin_cancer/freqfit",
+  "model_ckpt": "facebook/dinov3-vitb16-pretrain-lvd1689m",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "status": "complete",
+  "source_launch": "remaining",
+  "original_output_dir": "/scr2/vincew/skin-cancer-research/runs/skin_cancer_dinov3_remaining_20261113T183059Z/experiments/skin_cancer/freqfit",
+  "dw_design": null,
+  "artifacts_available_before_consolidation": true
+}

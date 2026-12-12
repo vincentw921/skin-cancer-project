@@ -1,0 +1,7 @@
+{
+  "state": "cancelled",
+  "updated_at": "2026-11-13T18:30:59.481872+00:00",
+  "queue_pid": 2112666,
+  "previous_state": "failed",
+  "reason": "User cancelled Mona and the prior training queues; superseded by conv_adapter, freqfit, lka only."
+}

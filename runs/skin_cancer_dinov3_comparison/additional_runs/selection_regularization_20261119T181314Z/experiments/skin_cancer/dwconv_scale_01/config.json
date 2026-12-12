@@ -1,0 +1,68 @@
+{
+  "dataset": "skin_cancer",
+  "medmnist_dataset": null,
+  "model": {
+    "class": "DinoV3ViTB16Classifier",
+    "model_ckpt": "facebook/dinov3-vitb16-pretrain-lvd1689m",
+    "image_size": 384,
+    "use_dw": true,
+    "lora_rank": 0,
+    "dw_config": {
+      "pointwise_mix": true,
+      "pointwise_mix_mode": "grouped",
+      "pointwise_mix_groups": 8,
+      "spatial_gating": false,
+      "norm_type": "group",
+      "norm_position": "post",
+      "groupnorm_groups": 8,
+      "channel_shuffle": false,
+      "adapter_mode": "independent",
+      "dropout": 0.0
+    },
+    "dropout": 0.0,
+    "adapter_scale_init": 0.1
+  },
+  "model_ckpt": "facebook/dinov3-vitb16-pretrain-lvd1689m",
+  "image_size": 384,
+  "epochs": 100,
+  "batch_size": 16,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "gpu_ids": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "adapter_mode": "independent",
+  "method": null,
+  "full_finetune": false,
+  "lora_rank": 0,
+  "dw_design": "single",
+  "scopemix_ablation": "scale_init_01",
+  "dual_checkpoint_selection": true,
+  "baseline_config": {},
+  "adapter_lr": 0.01,
+  "head_lr": 0.0001,
+  "backbone_lr": 2e-05,
+  "output_dir": "/scr2/vincew/skin-cancer-research/runs/skin_cancer_dinov3_comparison/additional_runs/selection_regularization_20261119T181314Z/experiments/skin_cancer/dwconv_scale_01",
+  "dataset_name": "skin_cancer",
+  "dw_config": {
+    "pointwise_mix": true,
+    "pointwise_mix_mode": "grouped",
+    "pointwise_mix_groups": 8,
+    "spatial_gating": false,
+    "norm_type": "group",
+    "norm_position": "post",
+    "groupnorm_groups": 8,
+    "channel_shuffle": false,
+    "adapter_mode": "independent",
+    "dropout": 0.0
+  }
+}

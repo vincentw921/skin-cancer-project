@@ -16,7 +16,7 @@ test_metadata_path = "/scr2/vincew/skin-cancer-project/data/ISIC2018_Task3_Test_
 validation_metadata_path = "/scr2/vincew/skin-cancer-project/data/ISIC2018_Task3_Validation_GroundTruth.csv"
 
 # MEL,NV,BCC,AKIEC,BKL,DF,VASC
-class_names = ["MEL", "NV", "BCC", "AKIEC", "BKL", "DF", "VASC"]
+class_names = ["MEL", "NV", "BCC", "AK", "BKL", "DF", "VASC", "SCC"]  # UNK is for unknown class in test set
 label_mapping = {name: idx for idx, name in enumerate(class_names)}
 
 # https://arxiv.org/abs/1905.04899
@@ -75,3 +75,24 @@ def get_dataframes():
     valid_df["label"] = valid_df["label"].map(label_mapping)
     
     return train_df, test_df, valid_df
+
+def resplit_data(train_df, test_df = None):
+    # Combine train and test dataframes
+    if test_df is None:
+        combined_df = train_df
+    else:
+        combined_df = pd.concat([train_df, test_df], ignore_index=True)
+
+    # Shuffle the combined dataframe
+    combined_df = combined_df.sample(frac=1, random_state=42).reset_index(drop=True)
+    
+    # Recompute train, test, validation splits based on the new combined dataframe
+    # 70% train, 10% validation, 20% test
+    train_size = int(0.7 * len(combined_df))
+    valid_size = int(0.1 * len(combined_df))
+    
+    new_train_df = combined_df[:train_size]
+    new_valid_df = combined_df[train_size:train_size + valid_size]
+    new_test_df = combined_df[train_size + valid_size:]
+    
+    return new_train_df, new_valid_df, new_test_df
